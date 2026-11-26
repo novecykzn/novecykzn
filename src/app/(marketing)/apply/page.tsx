@@ -30,8 +30,8 @@ export default function ApplyPage() {
       <hr className="ci-rule" />
       <section className="bg-white">
         <div className="ci-container py-[var(--space-8)]">
-          {/* Wider than Global contact form (36rem) — multi-field application needs more room */}
-          <div className="mx-auto w-full max-w-[52rem]">
+          {/* Wide shell for multi-column application fields (Global contact form is 36rem) */}
+          <div className="mx-auto w-full max-w-[64rem]">
             <ApplyForm />
           </div>
         </div>
