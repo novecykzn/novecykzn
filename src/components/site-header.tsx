@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BrandWordmark } from "@/components/brand-wordmark";
 
-const nav = [
+/** Primary nav — CTA sits outside the list (Global pattern). */
+const primaryNav = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/for-providers", label: "Healthcare professionals" },
-  { href: "/contact", label: "Contact" },
   { href: "/apply", label: "Apply for access" },
 ];
 
@@ -22,47 +22,49 @@ export function SiteHeader() {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   return (
-    <header
-      className="sticky top-0 z-50 border-b border-[color:var(--color-border)]"
-      style={{
-        background: "color-mix(in srgb, var(--white) 92%, transparent)",
-        backdropFilter: "blur(10px)",
-      }}
-    >
-      <div className="ci-container flex min-h-[var(--header-height)] items-center justify-between gap-4 py-[1.2rem] pb-4">
+    <header className="ci-header">
+      <div className="ci-container ci-header__inner">
         <BrandWordmark priority />
 
-        <nav
-          className="hidden flex-1 items-center justify-end gap-[clamp(1.25rem,2.5vw,2.25rem)] xl:flex"
-          aria-label="Primary"
-        >
-          <ul className="m-0 flex list-none items-center gap-[clamp(1rem,2vw,1.75rem)] p-0">
-            {nav.map((item) => (
+        <nav className="ci-header__desktop" aria-label="Primary">
+          <ul className="ci-header__list">
+            {primaryNav.map((item) => (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="text-[0.9375rem] text-[color:var(--novecy-navy)] no-underline hover:underline"
-                >
+                <Link href={item.href} className="ci-header__link">
                   {item.label}
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/contact" className="ci-header__link">
+                Contact
+              </Link>
+            </li>
           </ul>
           <Link href="/auth/login" className="ci-btn ci-btn--header">
             Professional access
           </Link>
         </nav>
 
-        <div className="flex items-center gap-2 xl:hidden">
-          <Link href="/auth/login" className="ci-btn ci-btn--header text-xs sm:text-sm">
+        <div className="ci-header__mobile-tools">
+          <Link href="/auth/login" className="ci-btn ci-btn--header">
             Access
           </Link>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-[color:var(--color-border)] text-[color:var(--novecy-navy)]"
-            aria-label="Toggle menu"
+            aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >
             <svg
@@ -84,18 +86,11 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <nav
-          className="border-t border-[color:var(--color-border)] bg-[color:var(--novecy-white)] px-[var(--gutter)] py-4 xl:hidden"
-          aria-label="Mobile"
-        >
-          <ul className="m-0 space-y-1 p-0 list-none">
-            {nav.map((item) => (
+        <nav className="ci-header__mobile-panel" aria-label="Mobile primary">
+          <ul>
+            {[...primaryNav, { href: "/contact", label: "Contact" }].map((item) => (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-[var(--radius-sm)] px-3 py-2 text-sm text-[color:var(--novecy-navy)] no-underline hover:bg-white"
-                >
+                <Link href={item.href} onClick={() => setOpen(false)}>
                   {item.label}
                 </Link>
               </li>

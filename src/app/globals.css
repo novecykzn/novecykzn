@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+@import "../styles/marketing.css";
 
 @theme inline {
   --color-background: var(--color-bg);

@@ -8,64 +8,86 @@ export const metadata: Metadata = {
 };
 
 const qualityItems = [
-  "SAPC & NDoH-registered and Licenced Facility",
-  "Raw Materials Sourced from SAHPRA-approved, cGWP-licensed Suppliers",
-  "Pharmacopeial-grade Ingredients Supported by Certificates of Analysis",
-  "Validated ISO-classified Environments & Certified Cleanroom Infrastructure",
-  "Pharmacist-led Quality Assurance & Quality Control Processes",
+  {
+    n: "01",
+    title: "Registered facility",
+    body: "SAPC & NDoH-registered and licenced facility.",
+  },
+  {
+    n: "02",
+    title: "Approved suppliers",
+    body: "Raw materials sourced from SAHPRA-approved, cGWP-licensed suppliers.",
+  },
+  {
+    n: "03",
+    title: "Pharmacopeial grade",
+    body: "Pharmacopeial-grade ingredients supported by certificates of analysis.",
+  },
+  {
+    n: "04",
+    title: "Cleanroom infrastructure",
+    body: "Validated ISO-classified environments and certified cleanroom infrastructure.",
+  },
+  {
+    n: "05",
+    title: "Pharmacist-led QA",
+    body: "Pharmacist-led quality assurance and quality control processes.",
+  },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <section className="ci-panel border-b border-[color:var(--color-border)]">
-        <div className="ci-container py-[var(--space-8)] text-center">
-          <p className="ci-eyebrow">Novecy CP KZN</p>
-          <h1 className="ci-h1">About us</h1>
-        </div>
-      </section>
-
       <Reveal>
-        <section className="bg-white">
-          <div className="ci-container grid items-center gap-[var(--space-6)] py-[var(--space-8)] lg:grid-cols-2 lg:gap-[var(--space-7)]">
-            <div className="relative aspect-[4/5] w-full max-w-[28rem] overflow-hidden rounded-[var(--radius-sm)] lg:max-w-none">
-              <Image
-                src="/aboutimage.png"
-                alt="Novecy CP KZN"
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                priority
-              />
-            </div>
-            <div className="max-w-[42rem]">
-              <p className="ci-eyebrow">Leadership</p>
-              <h2 className="ci-h1">
-                Led by experience.
-                <br />
-                Built for modern practice.
-              </h2>
-              <p className="ci-lede mt-[var(--space-5)]">
-                Novecy CP KZN is guided by an{" "}
-                <strong className="font-medium text-[color:var(--novecy-navy)]">experienced</strong>{" "}
-                pharmacist with a longstanding presence in the industry, bringing trusted insight,
-                professional credibility and a strong understanding of modern pharmaceutical
-                practice.
-              </p>
+        <section className="ci-editorial ci-editorial--intro" id="about-intro" aria-labelledby="about-intro-heading">
+          <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
+            <div className="ci-editorial__stack">
+              <h1 id="about-intro-heading" className="ci-display">
+                Led by experience. Built for modern practice.
+              </h1>
+              <div className="ci-editorial__copy">
+                <p>
+                  Novecy CP KZN is guided by an experienced pharmacist with a longstanding presence
+                  in the industry, bringing trusted insight, professional credibility and a strong
+                  understanding of modern pharmaceutical practice.
+                </p>
+              </div>
             </div>
           </div>
         </section>
       </Reveal>
 
+      <Reveal delayMs={20}>
+        <div className="ci-story-band">
+          <Image
+            src="/aboutimage.png"
+            alt="Novecy CP KZN"
+            fill
+            priority
+            className="object-cover"
+            sizes="100vw"
+          />
+        </div>
+      </Reveal>
+
       <hr className="ci-rule" />
 
       <Reveal delayMs={40}>
-        <section className="ci-panel">
-          <div className="ci-container py-[var(--space-8)] text-center">
-            <p className="ci-h2 mx-auto max-w-[46rem]">
-              Supported by the wider Novecy network, the branch reflects a quality-led approach to
-              compounding designed to support healthcare professionals with confidence.
-            </p>
+        <section className="ci-editorial ci-editorial--soft" id="our-story" aria-labelledby="our-story-heading">
+          <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
+            <div className="ci-editorial__stack">
+              <p className="ci-eyebrow">Our story</p>
+              <h2 id="our-story-heading" className="ci-h1">
+                Supported by the wider Novecy network.
+              </h2>
+              <div className="ci-editorial__copy">
+                <p>
+                  The branch reflects a quality-led approach to compounding designed to support
+                  healthcare professionals with confidence — connected to the wider Novecy network
+                  while serving practices across KwaZulu-Natal.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
       </Reveal>
@@ -73,34 +95,30 @@ export default function AboutPage() {
       <hr className="ci-rule" />
 
       <Reveal delayMs={60}>
-        <section className="bg-white">
-          <div className="ci-container py-[var(--space-8)]">
-            <div className="mx-auto max-w-[52rem] text-center">
+        <section className="ci-panels" id="quality" aria-labelledby="quality-heading">
+          <div className="ci-container">
+            <div className="ci-panels__header">
               <p className="ci-eyebrow">Quality &amp; compliance</p>
-              <h2 className="ci-h1">
+              <h2 id="quality-heading" className="ci-h1">
                 Professional oversight at every level.
               </h2>
-              <p className="ci-lede mx-auto mt-[var(--space-5)]">
+              <p className="ci-lede" style={{ textAlign: "center" }}>
                 Novecy CP KZN operates within a quality-controlled compounding environment shaped by
                 recognised professional standards, regulatory alignment and careful pharmacy
                 oversight.
               </p>
             </div>
-
-            <ol className="mx-auto mt-[var(--space-7)] grid max-w-[56rem] list-none gap-[var(--space-4)] p-0 sm:grid-cols-2">
-              {qualityItems.map((item, i) => (
-                <li
-                  key={item}
-                  className="border border-[color:var(--color-border)] bg-[color:var(--novecy-white)] px-[var(--space-5)] py-[var(--space-5)]"
-                >
-                  <span className="block text-[length:var(--eyebrow)] font-medium uppercase tracking-[0.12em] text-[color:var(--novecy-blue)]">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <p className="ci-h3 mt-[var(--space-3)]">{item}</p>
-                </li>
+            <div className="ci-panels__grid ci-panels__grid--2">
+              {qualityItems.map((item) => (
+                <article key={item.n} className="ci-panel-card" style={{ background: "var(--novecy-white)" }}>
+                  <p className="ci-panel-card__meta">
+                    {item.n} / {item.title}
+                  </p>
+                  <h3 className="ci-h3">{item.title}</h3>
+                  <p>{item.body}</p>
+                </article>
               ))}
-            </ol>
-
+            </div>
             <p className="ci-h2 mx-auto mt-[var(--space-8)] max-w-[46rem] text-center">
               This commitment to quality and governance underpins every formulation prepared through
               the pharmacy.
@@ -109,13 +127,22 @@ export default function AboutPage() {
         </section>
       </Reveal>
 
+      <hr className="ci-rule" />
+
       <Reveal delayMs={80}>
-        <section className="ci-panel--navy">
-          <div className="ci-container flex flex-col items-center py-[var(--space-8)] text-center">
-            <h2 className="ci-h1 text-white">Get in touch with our team of experts</h2>
-            <Link href="/contact" className="ci-btn ci-btn--white ci-btn--large mt-[var(--space-6)]">
-              Contact us
-            </Link>
+        <section className="ci-editorial ci-editorial--navy" id="connect" aria-labelledby="about-connect-heading">
+          <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
+            <div className="ci-editorial__stack">
+              <p className="ci-eyebrow ci-eyebrow--on-navy">Connect with Novecy</p>
+              <h2 id="about-connect-heading" className="ci-h1">
+                Get in touch with our team of experts.
+              </h2>
+              <div className="ci-editorial__actions">
+                <Link href="/contact" className="ci-btn ci-btn--white ci-btn--large">
+                  Contact us
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
       </Reveal>

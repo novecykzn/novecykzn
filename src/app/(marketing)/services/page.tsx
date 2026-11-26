@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Reveal } from "@/components/ui/reveal";
 
 export const metadata: Metadata = {
@@ -7,67 +8,88 @@ export const metadata: Metadata = {
 };
 
 const dosageForms = [
-  { name: "Capsules", src: "/capsule-icon.png", alt: "Capsules icon" },
-  { name: "Oral Liquids", src: "/flavored-syrup.png", alt: "Oral liquids icon" },
-  { name: "Topical Preparations", src: "/cream.png", alt: "Topical preparations icon" },
+  { n: "01", name: "Capsules", src: "/capsule-icon.png", alt: "Capsules icon" },
+  { n: "02", name: "Oral liquids", src: "/flavored-syrup.png", alt: "Oral liquids icon" },
+  { n: "03", name: "Topical preparations", src: "/cream.png", alt: "Topical preparations icon" },
   {
-    name: "Implants & Transdermal Preparations",
+    n: "04",
+    name: "Implants & transdermal preparations",
     src: "/patch.png",
     alt: "Implants and transdermal preparations icon",
   },
   {
-    name: "Sterile & Non-Sterile Injectables",
+    n: "05",
+    name: "Sterile & non-sterile injectables",
     src: "/syringe.png",
     alt: "Sterile and non-sterile injectables icon",
   },
   {
-    name: "Sublingual, Buccal & Rectal Dosage Forms",
+    n: "06",
+    name: "Sublingual, buccal & rectal dosage forms",
     src: "/lips.png",
     alt: "Sublingual, buccal and rectal dosage forms icon",
   },
 ] as const;
 
 const applications = [
-  "Hormone Optimisation",
-  "Dermatology",
-  "Nutritional Therapy",
-  "Integrative & Functional Medicine",
-  "Pain Management",
-  "Weight Management",
+  { n: "01", title: "Hormone optimisation" },
+  { n: "02", title: "Dermatology" },
+  { n: "03", title: "Nutritional therapy" },
+  { n: "04", title: "Integrative & functional medicine" },
+  { n: "05", title: "Pain management" },
+  { n: "06", title: "Weight management" },
 ];
 
 export default function ServicesPage() {
   return (
     <>
-      <section className="ci-panel border-b border-[color:var(--color-border)]">
-        <div className="ci-container py-[var(--space-8)] text-center">
-          <p className="ci-eyebrow">Novecy CP KZN</p>
-          <h1 className="ci-h1">Services</h1>
-        </div>
-      </section>
-
       <Reveal>
-        <section className="bg-white">
-          <div className="ci-container grid items-center gap-[var(--space-6)] py-[var(--space-8)] lg:grid-cols-2 lg:gap-[var(--space-7)]">
-            <div className="relative aspect-[4/5] w-full max-w-[28rem] overflow-hidden rounded-[var(--radius-sm)] lg:max-w-none">
+        <section className="ci-editorial ci-editorial--intro" id="services-intro" aria-labelledby="services-intro-heading">
+          <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
+            <div className="ci-editorial__stack">
+              <p className="ci-eyebrow">Services</p>
+              <h1 id="services-intro-heading" className="ci-display">
+                A broad scope of compounding services.
+              </h1>
+              <div className="ci-editorial__copy">
+                <p>
+                  Novecy CP KZN supports healthcare professionals across a wide range of compounded
+                  dosage forms and treatment applications.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </Reveal>
+
+      <Reveal delayMs={20}>
+        <section className="ci-image-text ci-image-text--soft" aria-labelledby="services-scope-heading">
+          <div className="ci-container ci-image-text__grid ci-image-text__grid--reverse">
+            <div className="ci-image-text__copy">
+              <p className="ci-eyebrow">Compounding</p>
+              <h2 id="services-scope-heading" className="ci-h1">
+                Formulations for clinical need.
+              </h2>
+              <div className="ci-image-text__body">
+                <p>
+                  From capsules and oral liquids to sterile injectables and transdermal
+                  preparations, our compounding scope is built to support prescribed,
+                  patient-specific care.
+                </p>
+              </div>
+              <Link href="/contact" className="ci-btn ci-btn--primary ci-btn--large">
+                Enquire about a formulation
+              </Link>
+            </div>
+            <div className="ci-image-text__media">
               <Image
                 src="/servicesimage.png"
                 alt="Novecy compounding services"
                 fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 50vw"
                 priority
+                className="object-cover"
+                sizes="(max-width: 960px) 100vw, 50vw"
               />
-            </div>
-            <div className="max-w-[42rem]">
-              <p className="ci-eyebrow">Compounding</p>
-              <h2 className="ci-h1">
-                A broad scope of compounding services
-              </h2>
-              <p className="ci-lede mt-[var(--space-5)]">
-                Novecy CP KZN supports healthcare professionals across a wide range of compounded
-                dosage forms and treatment applications.
-              </p>
             </div>
           </div>
         </section>
@@ -76,12 +98,18 @@ export default function ServicesPage() {
       <hr className="ci-rule" />
 
       <Reveal delayMs={40}>
-        <section className="ci-panel">
-          <div className="ci-container py-[var(--space-8)]">
-            <h2 className="ci-h1 text-center">Dosage forms include</h2>
-            <ul className="mx-auto mt-[var(--space-7)] grid max-w-[72rem] list-none gap-x-[var(--space-6)] gap-y-[var(--space-7)] p-0 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="ci-panels" aria-labelledby="dosage-heading">
+          <div className="ci-container">
+            <div className="ci-panels__header">
+              <p className="ci-eyebrow">Dosage forms</p>
+              <h2 id="dosage-heading" className="ci-h1">
+                Dosage forms include
+              </h2>
+            </div>
+            <div className="ci-panels__grid ci-panels__grid--3">
               {dosageForms.map((item) => (
-                <li key={item.name} className="flex flex-col items-center text-center">
+                <article key={item.n} className="ci-panel-card" style={{ background: "var(--novecy-white)" }}>
+                  <p className="ci-panel-card__meta">{item.n}</p>
                   <Image
                     src={item.src}
                     alt={item.alt}
@@ -89,10 +117,10 @@ export default function ServicesPage() {
                     height={48}
                     className="h-12 w-12 object-contain"
                   />
-                  <p className="ci-h3 mt-[var(--space-3)] max-w-[14rem]">{item.name}</p>
-                </li>
+                  <h3 className="ci-h3">{item.name}</h3>
+                </article>
               ))}
-            </ul>
+            </div>
           </div>
         </section>
       </Reveal>
@@ -100,22 +128,42 @@ export default function ServicesPage() {
       <hr className="ci-rule" />
 
       <Reveal delayMs={60}>
-        <section className="bg-white">
-          <div className="ci-container py-[var(--space-8)]">
-            <h2 className="ci-h1 text-center">Areas of application may include</h2>
-            <ul className="mx-auto mt-[var(--space-6)] grid max-w-[56rem] list-none gap-[var(--space-3)] p-0 sm:grid-cols-2 lg:grid-cols-3">
-              {applications.map((item, i) => (
-                <li
-                  key={item}
-                  className="border border-[color:var(--color-border)] bg-[color:var(--novecy-white)] px-[var(--space-5)] py-[var(--space-5)] text-center"
-                >
-                  <span className="block text-[length:var(--eyebrow)] font-medium uppercase tracking-[0.12em] text-[color:var(--novecy-blue)]">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <p className="ci-h3 mt-[var(--space-3)]">{item}</p>
-                </li>
+        <section className="ci-panels ci-panels--soft" aria-labelledby="applications-heading">
+          <div className="ci-container">
+            <div className="ci-panels__header">
+              <p className="ci-eyebrow">Applications</p>
+              <h2 id="applications-heading" className="ci-h1">
+                Areas of application may include
+              </h2>
+            </div>
+            <div className="ci-panels__grid ci-panels__grid--3">
+              {applications.map((item) => (
+                <article key={item.n} className="ci-panel-card">
+                  <p className="ci-panel-card__meta">{item.n}</p>
+                  <h3 className="ci-h3">{item.title}</h3>
+                </article>
               ))}
-            </ul>
+            </div>
+          </div>
+        </section>
+      </Reveal>
+
+      <hr className="ci-rule" />
+
+      <Reveal delayMs={80}>
+        <section className="ci-editorial ci-editorial--navy" aria-labelledby="services-connect-heading">
+          <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
+            <div className="ci-editorial__stack">
+              <p className="ci-eyebrow ci-eyebrow--on-navy">Connect with Novecy</p>
+              <h2 id="services-connect-heading" className="ci-h1">
+                Start the conversation.
+              </h2>
+              <div className="ci-editorial__actions">
+                <Link href="/contact" className="ci-btn ci-btn--white ci-btn--large">
+                  Contact Novecy CP KZN
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
       </Reveal>

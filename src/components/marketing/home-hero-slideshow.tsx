@@ -9,6 +9,7 @@ const slides = [
   { src: "/hero-3.png", alt: "Novecy quality-led compounding" },
 ];
 
+/** Full-bleed media plane for `.ci-hero__media` — absolute on desktop, in-flow on ≤1024. */
 export function HomeHeroSlideshow() {
   const [index, setIndex] = useState(0);
 
@@ -23,32 +24,33 @@ export function HomeHeroSlideshow() {
   }, []);
 
   return (
-    <div className="absolute inset-0 z-0" aria-hidden>
+    <>
       {slides.map((slide, i) => (
         <div
           key={slide.src}
           className={`absolute inset-0 transition-opacity duration-[1200ms] ease-out ${
             i === index ? "opacity-100" : "pointer-events-none opacity-0"
           }`}
+          aria-hidden={i !== index}
         >
           <Image
             src={slide.src}
             alt={slide.alt}
             fill
             priority={i === 0}
-            className="object-cover object-right"
+            className="object-cover object-right max-[1024px]:object-center"
             sizes="100vw"
           />
         </div>
       ))}
-      {/* Soft left wash so navy type stays legible without a card overlay */}
       <div
-        className="absolute inset-0"
+        className="ci-hero__wash absolute inset-0 max-[1024px]:hidden"
         style={{
           background:
             "linear-gradient(90deg, color-mix(in srgb, var(--white) 88%, transparent) 0%, color-mix(in srgb, var(--white) 55%, transparent) 38%, transparent 68%)",
         }}
+        aria-hidden
       />
-    </div>
+    </>
   );
 }

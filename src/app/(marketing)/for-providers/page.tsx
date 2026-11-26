@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Reveal } from "@/components/ui/reveal";
 
 export const metadata: Metadata = {
   title: "Healthcare professionals",
@@ -8,45 +9,94 @@ export const metadata: Metadata = {
 export default function ForProvidersPage() {
   return (
     <>
-      <section className="ci-panel border-b border-[color:var(--color-border)]">
-        <div className="ci-container py-[var(--space-8)] text-center">
-          <p className="ci-eyebrow">Novecy CP KZN</p>
-          <h1 className="ci-h1">For healthcare professionals</h1>
-          <div className="mx-auto mt-[var(--space-5)] grid max-w-[var(--measure-wide)] gap-[var(--space-4)]">
-            <p className="ci-lede mx-auto text-center">
-              Novecy CP KZN is structured to support registered healthcare professionals seeking
-              access to high-quality pharmaceutical compounding within a controlled and
-              professionally governed environment.
-            </p>
-            <p className="ci-lede mx-auto text-center">
-              Practitioner-only resources, pricing and ordering access are reserved for approved
-              users. The public-facing site provides general information and contact access, while
-              the professional side is designed to support registered prescribers and healthcare
-              partners more directly.
-            </p>
-            <p className="ci-lede mx-auto text-center">
-              Whether supporting individual prescriptions, practice requirements or ongoing
-              professional relationships, Novecy CP KZN works alongside healthcare professionals
-              with a focus on responsiveness, discretion and professional standards.
-            </p>
+      <Reveal>
+        <section
+          className="ci-editorial ci-editorial--intro ci-editorial--soft"
+          id="providers-intro"
+          aria-labelledby="providers-intro-heading"
+        >
+          <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
+            <div className="ci-editorial__stack">
+              <p className="ci-eyebrow">Healthcare professionals</p>
+              <h1 id="providers-intro-heading" className="ci-display">
+                Built for professional practice.
+              </h1>
+              <div className="ci-editorial__copy">
+                <p>
+                  Novecy CP KZN is structured to support registered healthcare professionals seeking
+                  access to high-quality pharmaceutical compounding within a controlled and
+                  professionally governed environment.
+                </p>
+                <p>
+                  Practitioner-only resources, pricing and ordering access are reserved for approved
+                  users. The public-facing site provides general information and contact access,
+                  while the professional side is designed to support registered prescribers and
+                  healthcare partners more directly.
+                </p>
+                <p>
+                  Whether supporting individual prescriptions, practice requirements or ongoing
+                  professional relationships, Novecy CP KZN works alongside healthcare professionals
+                  with a focus on responsiveness, discretion and professional standards.
+                </p>
+              </div>
+              <div className="ci-editorial__actions">
+                <Link href="/auth/login" className="ci-btn ci-btn--primary ci-btn--large">
+                  Professional access
+                </Link>
+                <Link href="/contact" className="ci-btn ci-btn--secondary ci-btn--large">
+                  Contact our team
+                </Link>
+              </div>
+            </div>
           </div>
-          <div className="mt-[var(--space-6)] flex flex-wrap justify-center gap-3">
-            <Link href="/auth/login" className="ci-btn ci-btn--primary">
-              Professional access
-            </Link>
-            <Link href="/contact" className="ci-btn ci-btn--secondary">
-              Contact our team
-            </Link>
+        </section>
+      </Reveal>
+
+      <hr className="ci-rule" />
+
+      <Reveal delayMs={40}>
+        <section className="ci-editorial" aria-labelledby="apply-heading">
+          <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
+            <div className="ci-editorial__stack">
+              <p className="ci-eyebrow">Portal access</p>
+              <h2 id="apply-heading" className="ci-h1">
+                Need a new account?
+              </h2>
+              <div className="ci-editorial__copy">
+                <p>
+                  Apply for portal access so our compliance team can verify your professional
+                  registration. Only approved accounts may view pricing and place orders.
+                </p>
+              </div>
+              <div className="ci-editorial__actions">
+                <Link href="/apply" className="ci-btn ci-btn--primary ci-btn--large">
+                  Apply for portal access
+                </Link>
+              </div>
+            </div>
           </div>
-          <p className="mt-[var(--space-5)] text-[length:var(--small)] text-[color:var(--color-text-muted)]">
-            Need a new account?{" "}
-            <Link href="/apply" className="text-[color:var(--novecy-navy)] underline-offset-[0.18em] hover:underline">
-              Apply for portal access
-            </Link>
-            .
-          </p>
-        </div>
-      </section>
+        </section>
+      </Reveal>
+
+      <hr className="ci-rule" />
+
+      <Reveal delayMs={80}>
+        <section className="ci-editorial ci-editorial--navy" aria-labelledby="providers-connect-heading">
+          <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
+            <div className="ci-editorial__stack">
+              <p className="ci-eyebrow ci-eyebrow--on-navy">Connect with Novecy</p>
+              <h2 id="providers-connect-heading" className="ci-h1">
+                Start the conversation.
+              </h2>
+              <div className="ci-editorial__actions">
+                <Link href="/contact" className="ci-btn ci-btn--white ci-btn--large">
+                  Contact Novecy CP KZN
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      </Reveal>
     </>
   );
 }

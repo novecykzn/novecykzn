@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Reveal } from "@/components/ui/reveal";
 
 export const metadata: Metadata = {
   title: "Contact & enquiries",
@@ -10,95 +11,133 @@ export default function ContactPage() {
 
   return (
     <>
-      <section className="ci-panel border-b border-[color:var(--color-border)]">
-        <div className="ci-container py-[var(--space-8)] text-center">
-          <p className="ci-eyebrow">Novecy CP KZN</p>
-          <h1 className="ci-h1">Contact &amp; enquiries</h1>
-          <div className="mx-auto mt-[var(--space-5)] grid max-w-[var(--measure-wide)] gap-[var(--space-4)]">
-            <p className="ci-lede mx-auto text-center">
-              For general enquiries, practitioner support or further information about Novecy CP
-              KZN, our team is available to assist directly.
-            </p>
-            <p className="ci-lede mx-auto text-center">
-              Healthcare professionals are welcome to contact the pharmacy regarding compounding
-              enquiries, access requests and general support.
-            </p>
+      <Reveal>
+        <section
+          className="ci-editorial ci-editorial--intro ci-editorial--soft"
+          id="contact-intro"
+          aria-labelledby="contact-intro-heading"
+        >
+          <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
+            <div className="ci-editorial__stack">
+              <p className="ci-eyebrow">Contact</p>
+              <h1 id="contact-intro-heading" className="ci-display">
+                Contact &amp; enquiries.
+              </h1>
+              <div className="ci-editorial__copy">
+                <p>
+                  For general enquiries, practitioner support or further information about Novecy CP
+                  KZN, our team is available to assist directly.
+                </p>
+                <p>
+                  Healthcare professionals are welcome to contact the pharmacy regarding compounding
+                  enquiries, access requests and general support.
+                </p>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </Reveal>
 
-      <section className="bg-white">
-        <div className="ci-container max-w-[40rem] py-[var(--space-8)]">
-          <dl className="m-0 grid gap-[var(--space-6)] border border-[color:var(--color-border)] bg-[color:var(--novecy-white)] p-[var(--space-6)]">
-            <div>
-              <dt className="ci-eyebrow mb-2">Telephone</dt>
-              <dd className="m-0">
-                <a href="tel:+27824544655" className="text-[color:var(--novecy-navy)] no-underline hover:underline">
-                  +27 82 454 4655
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="ci-eyebrow mb-2">Email</dt>
-              <dd className="m-0">
-                <a href="mailto:office@novecy.net" className="text-[color:var(--novecy-navy)] no-underline hover:underline">
-                  office@novecy.net
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="ci-eyebrow mb-2">WhatsApp</dt>
-              <dd className="m-0">
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[color:var(--novecy-navy)] no-underline hover:underline"
-                >
-                  Message us on WhatsApp
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="ci-eyebrow mb-2">Physical address</dt>
-              <dd className="m-0 text-[color:var(--color-text-muted)]">
-                Unit 22 The Station,
-                <br />
-                North Point, R102,
-                <br />
-                Ballito, 4420
-              </dd>
-            </div>
-            <div>
-              <dt className="ci-eyebrow mb-2">Trading hours</dt>
-              <dd className="m-0 text-[color:var(--color-text-muted)]">
-                Monday – Thursday: 8am – 5pm
-                <br />
-                Friday: 7am – 3pm
-                <br />
-                Saturday &amp; Sunday: Closed
-              </dd>
-            </div>
-          </dl>
+      <hr className="ci-rule" />
 
-          <div className="mt-[var(--space-7)] flex flex-wrap gap-3">
-            <a href="mailto:office@novecy.net" className="ci-btn ci-btn--primary">
+      <Reveal delayMs={40}>
+        <section className="ci-container ci-detail-grid ci-detail-grid--2" aria-label="Contact details">
+          <article className="ci-detail-card">
+            <p className="ci-panel-card__meta">01 / Reach us</p>
+            <h2 className="ci-h3">Telephone &amp; email</h2>
+            <p className="ci-lede" style={{ textAlign: "center" }}>
+              <a href="tel:+27824544655" className="no-underline hover:underline">
+                +27 82 454 4655
+              </a>
+              <br />
+              <a href="mailto:office@novecy.net" className="no-underline hover:underline">
+                office@novecy.net
+              </a>
+            </p>
+            <a href="mailto:office@novecy.net" className="ci-btn ci-btn--primary ci-btn--large">
               Email our team
             </a>
+          </article>
+          <article className="ci-detail-card">
+            <p className="ci-panel-card__meta">02 / Message</p>
+            <h2 className="ci-h3">WhatsApp</h2>
+            <p className="ci-lede" style={{ textAlign: "center" }}>
+              Prefer messaging? Reach the pharmacy on WhatsApp during trading hours.
+            </p>
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="ci-btn ci-btn--secondary"
+              className="ci-btn ci-btn--primary ci-btn--large"
             >
-              WhatsApp us
+              Message on WhatsApp
             </a>
-            <Link href="/" className="ci-btn" style={{ textTransform: "none", letterSpacing: "0.01em" }}>
-              ← Back to overview
-            </Link>
+          </article>
+        </section>
+      </Reveal>
+
+      <hr className="ci-rule" />
+
+      <Reveal delayMs={60}>
+        <section className="ci-editorial ci-editorial--soft" aria-labelledby="visit-heading">
+          <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
+            <div className="ci-editorial__stack">
+              <p className="ci-eyebrow">Visit</p>
+              <h2 id="visit-heading" className="ci-h1">
+                Ballito, KwaZulu-Natal.
+              </h2>
+              <div className="ci-editorial__copy">
+                <p>
+                  Unit 22 The Station, North Point, R102, Ballito, 4420
+                </p>
+                <p>
+                  Monday – Thursday: 8am – 5pm
+                  <br />
+                  Friday: 7am – 3pm
+                  <br />
+                  Saturday &amp; Sunday: Closed
+                </p>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </Reveal>
+
+      <hr className="ci-rule" />
+
+      <Reveal delayMs={80}>
+        <section className="ci-editorial ci-editorial--navy" aria-labelledby="contact-connect-heading">
+          <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
+            <div className="ci-editorial__stack">
+              <p className="ci-eyebrow ci-eyebrow--on-navy">Professional access</p>
+              <h2 id="contact-connect-heading" className="ci-h1">
+                Need portal access?
+              </h2>
+              <div className="ci-editorial__copy">
+                <p>
+                  Approved healthcare professionals can sign in to the professional portal, or apply
+                  for access if you do not yet have an account.
+                </p>
+              </div>
+              <div className="ci-editorial__actions">
+                <Link href="/auth/login" className="ci-btn ci-btn--white ci-btn--large">
+                  Professional access
+                </Link>
+                <Link
+                  href="/apply"
+                  className="ci-btn ci-btn--large"
+                  style={{
+                    color: "var(--white)",
+                    boxShadow: "inset 0 0 0 1px color-mix(in srgb, var(--white) 55%, transparent)",
+                  }}
+                >
+                  Apply for access
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      </Reveal>
     </>
   );
 }
