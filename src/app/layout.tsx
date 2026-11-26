@@ -57,8 +57,12 @@ export const metadata: Metadata = {
   description:
     "Novecy CP KZN — quality-led pharmaceutical compounding for healthcare professionals in KwaZulu-Natal.",
   icons: {
-    icon: [{ url: "/novecylogo.png", type: "image/png" }],
-    apple: [{ url: "/novecylogo.png", type: "image/png" }],
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/icon.png", type: "image/png", sizes: "48x48" },
+    ],
+    apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
   },
 };
 

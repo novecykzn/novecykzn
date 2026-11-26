@@ -2,12 +2,23 @@ import Image from "next/image";
 import Link from "next/link";
 
 type Props = {
+  /** Kept for call-site compatibility; CI wordmark has no tagline. */
   showTagline?: boolean;
+  variant?: "navy" | "reversed";
   className?: string;
+  priority?: boolean;
 };
 
-export function BrandWordmark({ showTagline = false, className = "" }: Props) {
-  const height = showTagline ? 2.05 : 1.75;
+export function BrandWordmark({
+  showTagline: _showTagline = false,
+  variant = "navy",
+  className = "",
+  priority = false,
+}: Props) {
+  const src =
+    variant === "reversed"
+      ? "/brand/novecy-wordmark-reversed.svg"
+      : "/brand/novecy-wordmark.svg";
 
   return (
     <Link
@@ -16,13 +27,13 @@ export function BrandWordmark({ showTagline = false, className = "" }: Props) {
       aria-label="Novecy home"
     >
       <Image
-        src="/novecylogo.png"
+        src={src}
         alt="Novecy"
-        width={showTagline ? 230 : 170}
-        height={showTagline ? 106 : 40}
-        priority
-        className="h-auto w-auto max-w-[min(100%,14rem)] object-contain md:max-w-[15rem]"
-        style={{ height: `${height}rem` }}
+        width={200}
+        height={40}
+        priority={priority}
+        unoptimized
+        className="h-[1.75rem] w-auto max-w-[min(100%,12rem)] object-contain object-left md:h-[2.05rem]"
       />
     </Link>
   );

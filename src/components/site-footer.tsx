@@ -19,14 +19,15 @@ export function SiteFooter() {
         <div className="grid gap-[var(--space-5)] md:grid-cols-[1fr_auto] md:items-center">
           <div className="inline-flex items-center gap-[var(--space-4)]">
             <Image
-              src="/novecylogo.png"
+              src="/brand/icon.png"
               alt=""
               width={48}
               height={48}
-              className="relative top-[-6px] h-[2.85rem] w-[2.85rem] object-contain md:h-12 md:w-12"
+              unoptimized
+              className="relative top-[-6px] h-[2.85rem] w-[2.85rem] flex-shrink-0 object-contain md:h-12 md:w-12"
               aria-hidden
             />
-            <BrandWordmark showTagline={false} />
+            <BrandWordmark />
           </div>
           <nav aria-label="Footer">
             <ul className="m-0 flex list-none flex-wrap gap-x-[var(--space-5)] gap-y-[var(--space-4)] p-0">

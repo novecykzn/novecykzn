@@ -31,7 +31,7 @@ export function SiteHeader() {
       }}
     >
       <div className="ci-container flex min-h-[var(--header-height)] items-center justify-between gap-4 py-[1.2rem] pb-4">
-        <BrandWordmark showTagline={false} />
+        <BrandWordmark priority />
 
         <nav
           className="hidden flex-1 items-center justify-end gap-[clamp(1.25rem,2.5vw,2.25rem)] xl:flex"
