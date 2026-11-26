@@ -306,7 +306,7 @@
   }
 }
 
-/* —— Editorial / intro / connect —— */
+/* —— Editorial / intro / connect (Global EditorialSection rhythm) —— */
 .ci-editorial {
   padding-block: var(--space-8);
 }
@@ -317,6 +317,10 @@
 
 .ci-editorial--compact {
   padding-block: var(--space-6) var(--space-7);
+}
+
+.ci-editorial--statement {
+  padding-block: var(--space-9) var(--space-8);
 }
 
 .ci-editorial--soft {
@@ -335,6 +339,7 @@
 }
 
 .ci-editorial__inner {
+  /* Centered mid measure — wider than 72rem, not full-bleed (Global) */
   max-width: 90rem;
   margin-inline: auto;
 }
@@ -346,28 +351,33 @@
   text-align: center;
 }
 
-.ci-editorial__inner--center .ci-editorial__copy {
-  max-width: var(--measure-wide);
-}
-
+/*
+ * Centered stack: center children so body never left-biases under a wide
+ * headline (fit-content + stretch left-aligned capped copy before).
+ */
 .ci-editorial__stack {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  width: fit-content;
-  max-width: 100%;
+  align-items: center;
+  width: 100%;
+  max-width: min(100%, 52rem);
+  text-align: center;
   gap: 0;
 }
 
-.ci-editorial__stack .ci-h1,
-.ci-editorial__stack .ci-display {
+.ci-editorial__inner--center .ci-editorial__stack .ci-h1,
+.ci-editorial__inner--center .ci-editorial__stack .ci-h2,
+.ci-editorial__inner--center .ci-editorial__stack .ci-display {
   margin-bottom: var(--space-5);
+  max-width: 100%;
 }
 
 .ci-editorial__copy {
   display: grid;
   gap: var(--space-4);
-  max-width: 66rem;
+  width: 100%;
+  max-width: var(--measure-wide);
+  margin-inline: auto;
 }
 
 .ci-editorial__copy p {
@@ -384,10 +394,141 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
+  justify-content: center;
+  width: 100%;
 }
 
-.ci-editorial__inner--center .ci-editorial__actions {
+/* Centered statement line (story/quality closing lines) */
+.ci-statement {
+  margin: 0;
+  max-width: var(--measure-wide);
+  margin-inline: auto;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--h2);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-heading);
+  color: var(--novecy-navy);
+  text-wrap: balance;
+}
+
+/* —— Auth / login shell —— */
+.ci-auth {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
   justify-content: center;
+  padding: var(--space-7) var(--gutter);
+  background: var(--novecy-white);
+}
+
+.ci-auth__shell {
+  width: 100%;
+  max-width: 26rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ci-auth__mark {
+  margin-bottom: var(--space-6);
+}
+
+.ci-auth__card {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-6);
+  background: var(--white);
+  border: var(--line-weight) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+@media (min-width: 480px) {
+  .ci-auth__card {
+    padding: var(--space-7);
+  }
+}
+
+.ci-auth__card .ci-eyebrow {
+  text-align: left;
+}
+
+.ci-auth__card .ci-h2 {
+  text-align: left;
+  margin-bottom: var(--space-2);
+}
+
+.ci-auth__lede {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--body);
+  line-height: 1.65;
+}
+
+.ci-auth__footer {
+  margin-top: var(--space-6);
+  text-align: center;
+  font-size: var(--small);
+  color: var(--color-text-muted);
+}
+
+.ci-auth__footer a {
+  color: var(--novecy-navy);
+  text-underline-offset: 0.18em;
+}
+
+.ci-auth__label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: 0;
+}
+
+.ci-auth__label {
+  margin: 0;
+  font-size: var(--eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--novecy-blue);
+}
+
+.ci-auth__forgot {
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--small);
+  font-weight: 500;
+  color: var(--novecy-navy);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.ci-auth__forgot:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.ci-auth__field {
+  margin-top: var(--space-2);
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: var(--radius-sm);
+  border: var(--line-weight) solid var(--color-border);
+  padding: 0.7rem 0.85rem;
+  font-size: 0.9375rem;
+  color: var(--novecy-navy);
+  background: var(--white);
+  outline: none;
+}
+
+.ci-auth__field:focus {
+  border-color: var(--novecy-blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--novecy-blue) 22%, transparent);
 }
 
 /* —— Full-bleed story band —— */

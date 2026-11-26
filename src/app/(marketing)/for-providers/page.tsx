@@ -18,7 +18,7 @@ export default function ForProvidersPage() {
           <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
             <div className="ci-editorial__stack">
               <p className="ci-eyebrow">Healthcare professionals</p>
-              <h1 id="providers-intro-heading" className="ci-display">
+              <h1 id="providers-intro-heading" className="ci-h1">
                 Built for professional practice.
               </h1>
               <div className="ci-editorial__copy">

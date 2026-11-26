@@ -48,7 +48,7 @@ export default function ServicesPage() {
           <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
             <div className="ci-editorial__stack">
               <p className="ci-eyebrow">Services</p>
-              <h1 id="services-intro-heading" className="ci-display">
+              <h1 id="services-intro-heading" className="ci-h1">
                 A broad scope of compounding services.
               </h1>
               <div className="ci-editorial__copy">

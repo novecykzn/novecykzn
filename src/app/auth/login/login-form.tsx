@@ -77,67 +77,67 @@ export function LoginForm({
     }
   }
 
-  const fieldClass =
-    "mt-1 w-full rounded-[var(--radius-sm)] border border-[color:var(--color-border)] px-3 py-2 text-sm text-[color:var(--novecy-navy)] outline-none transition focus:border-[color:var(--novecy-blue)] focus:ring-2 focus:ring-[color:color-mix(in_srgb,var(--novecy-blue)_25%,transparent)] disabled:opacity-50";
-
   return (
-    <form onSubmit={onSubmit} className="mt-6 space-y-4">
+    <form onSubmit={onSubmit} className="mt-[var(--space-5)] grid gap-[var(--space-5)]">
       <div>
-        <label className="block text-[length:var(--eyebrow)] font-medium uppercase tracking-[0.12em] text-[color:var(--novecy-blue)]">
+        <label htmlFor="login-email" className="ci-auth__label">
           Work email
         </label>
         <input
+          id="login-email"
           type="email"
           required
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           disabled={disabled}
-          className={fieldClass}
+          className="ci-auth__field"
         />
       </div>
       <div>
-        <div className="flex items-center justify-between gap-3">
-          <label className="block text-[length:var(--eyebrow)] font-medium uppercase tracking-[0.12em] text-[color:var(--novecy-blue)]">
+        <div className="ci-auth__label-row">
+          <label htmlFor="login-password" className="ci-auth__label">
             Password
           </label>
           <button
             type="button"
             disabled={resetLoading || disabled}
             onClick={onForgotPassword}
-            className="text-xs font-medium text-[color:var(--novecy-navy)] underline-offset-[0.18em] hover:underline disabled:opacity-60"
+            className="ci-auth__forgot"
           >
             {resetLoading ? "Sending…" : "Forgot password?"}
           </button>
         </div>
-        <div className="relative mt-1">
+        <div className="relative">
           <input
+            id="login-password"
             type={showPassword ? "text" : "password"}
             required
             autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             disabled={disabled}
-            className={`${fieldClass} pr-10`}
+            className="ci-auth__field"
+            style={{ paddingRight: "3.25rem" }}
           />
           <button
             type="button"
             onClick={() => setShowPassword((v) => !v)}
             disabled={disabled}
             aria-label={showPassword ? "Hide password" : "Show password"}
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-[var(--radius-sm)] px-2 py-1 text-xs font-medium text-[color:var(--color-text-muted)] transition hover:text-[color:var(--novecy-navy)] disabled:opacity-50"
+            className="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-[length:var(--small)] font-medium text-[color:var(--color-text-muted)] hover:text-[color:var(--novecy-navy)] disabled:opacity-50"
           >
             {showPassword ? "Hide" : "Show"}
           </button>
         </div>
       </div>
       {notice ? (
-        <p className="text-sm text-[color:var(--novecy-navy)]" role="status">
+        <p className="m-0 text-sm text-[color:var(--novecy-navy)]" role="status">
           {notice}
         </p>
       ) : null}
       {message ? (
-        <p className="text-sm text-red-700" role="alert">
+        <p className="m-0 text-sm text-red-700" role="alert">
           {message}
         </p>
       ) : null}

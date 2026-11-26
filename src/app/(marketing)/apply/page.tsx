@@ -14,7 +14,7 @@ export default function ApplyPage() {
           <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
             <div className="ci-editorial__stack">
               <p className="ci-eyebrow">Professional access</p>
-              <h1 id="apply-intro-heading" className="ci-display">
+              <h1 id="apply-intro-heading" className="ci-h1">
                 Apply for portal access.
               </h1>
               <div className="ci-editorial__copy">
@@ -29,8 +29,11 @@ export default function ApplyPage() {
       </Reveal>
       <hr className="ci-rule" />
       <section className="bg-white">
-        <div className="ci-container max-w-[40rem] py-[var(--space-8)]">
-          <ApplyForm />
+        <div className="ci-container py-[var(--space-8)]">
+          {/* Wider than Global contact form (36rem) — multi-field application needs more room */}
+          <div className="mx-auto w-full max-w-[52rem]">
+            <ApplyForm />
+          </div>
         </div>
       </section>
     </>

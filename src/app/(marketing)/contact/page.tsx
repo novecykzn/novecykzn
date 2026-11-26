@@ -20,7 +20,7 @@ export default function ContactPage() {
           <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
             <div className="ci-editorial__stack">
               <p className="ci-eyebrow">Contact</p>
-              <h1 id="contact-intro-heading" className="ci-display">
+              <h1 id="contact-intro-heading" className="ci-h1">
                 Contact &amp; enquiries.
               </h1>
               <div className="ci-editorial__copy">

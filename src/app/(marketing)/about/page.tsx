@@ -42,7 +42,8 @@ export default function AboutPage() {
         <section className="ci-editorial ci-editorial--intro" id="about-intro" aria-labelledby="about-intro-heading">
           <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
             <div className="ci-editorial__stack">
-              <h1 id="about-intro-heading" className="ci-display">
+              {/* Global page openers use SectionHeading display = --h1, not hero --display */}
+              <h1 id="about-intro-heading" className="ci-h1">
                 Led by experience. Built for modern practice.
               </h1>
               <div className="ci-editorial__copy">
@@ -119,7 +120,20 @@ export default function AboutPage() {
                 </article>
               ))}
             </div>
-            <p className="ci-h2 mx-auto mt-[var(--space-8)] max-w-[46rem] text-center">
+          </div>
+        </section>
+      </Reveal>
+
+      <hr className="ci-rule" />
+
+      <Reveal delayMs={70}>
+        {/* Own full soft band — Global soft panel, not a line floating into Connect */}
+        <section
+          className="ci-editorial ci-editorial--statement ci-editorial--soft"
+          aria-labelledby="quality-statement"
+        >
+          <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
+            <p id="quality-statement" className="ci-statement">
               This commitment to quality and governance underpins every formulation prepared through
               the pharmacy.
             </p>
