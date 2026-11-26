@@ -1,55 +1,72 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BrandWordmark } from "@/components/brand-wordmark";
 
 const quickLinks = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
-  { href: "/for-providers", label: "Healthcare professional access" },
+  { href: "/for-providers", label: "Healthcare professionals" },
   { href: "/contact", label: "Contact" },
+  { href: "/apply", label: "Apply for access" },
 ];
 
 export function SiteFooter() {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="mt-auto border-t border-[#e3e3e3] bg-white text-[#6d6e71]">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="lg:col-span-1">
+    <footer className="mt-auto border-t border-[color:var(--color-border)] bg-[color:var(--novecy-white)] pb-[calc(var(--space-8)+env(safe-area-inset-bottom,0px))] pt-[var(--space-8)]">
+      <div className="ci-container grid gap-[var(--space-6)]">
+        <div className="grid gap-[var(--space-5)] md:grid-cols-[1fr_auto] md:items-center">
+          <div className="inline-flex items-center gap-[var(--space-4)]">
             <Image
               src="/novecylogo.png"
-              alt="Novecy logo"
-              width={220}
-              height={78}
-              className="h-auto w-auto max-w-[220px]"
+              alt=""
+              width={48}
+              height={48}
+              className="relative top-[-6px] h-[2.85rem] w-[2.85rem] object-contain md:h-12 md:w-12"
+              aria-hidden
             />
-            <ul className="font-jakarta mt-6 space-y-2 text-sm">
-              <li><span className="text-[#8b8b8b]">Phone</span><br /><a href="tel:+27824544655" className="text-[#00a4e4] hover:underline">+27 82 454 4655</a></li>
-              <li><span className="text-[#8b8b8b]">Email</span><br /><a href="mailto:office@novecy.net" className="text-[#00a4e4] hover:underline">office@novecy.net</a></li>
-              <li><span className="text-[#8b8b8b]">Trading hours</span><br /><span className="text-[#6d6e71]">Mon-Thu 8am - 5pm • Fri 7am - 3pm • Sat &amp; Sun Closed</span></li>
-              <li><span className="text-[#8b8b8b]">Address</span><br /><span className="text-[#6d6e71]">Unit 22 The Station, North Point, R102, Ballito, 4420</span></li>
-            </ul>
+            <BrandWordmark showTagline={false} />
           </div>
-
-          <div className="lg:pt-[96px]">
-            <ul className="font-jakarta space-y-2 text-sm">
+          <nav aria-label="Footer">
+            <ul className="m-0 flex list-none flex-wrap gap-x-[var(--space-5)] gap-y-[var(--space-4)] p-0">
               {quickLinks.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-[#00a4e4] transition-colors hover:underline">{item.label}</Link>
+                  <Link
+                    href={item.href}
+                    className="text-[0.9375rem] text-[color:var(--novecy-navy)] no-underline hover:underline"
+                  >
+                    {item.label}
+                  </Link>
                 </li>
               ))}
-              <li><Link href="/apply" className="text-[#00a4e4] transition-colors hover:underline">Apply for access</Link></li>
             </ul>
-          </div>
-
+          </nav>
         </div>
 
-        <p className="font-jakarta mt-10 text-center text-xs text-[#6d6e71]">
-          Practitioner-only resources, pricing and ordering access are restricted to approved healthcare professionals.
+        <div className="grid gap-2 text-[length:var(--small)] leading-[1.55] text-[color:var(--color-text-muted)] sm:grid-cols-2 lg:grid-cols-4">
+          <p className="m-0">
+            <a href="tel:+27824544655" className="text-[color:var(--novecy-navy)] no-underline hover:underline">
+              +27 82 454 4655
+            </a>
+          </p>
+          <p className="m-0">
+            <a href="mailto:office@novecy.net" className="text-[color:var(--novecy-navy)] no-underline hover:underline">
+              office@novecy.net
+            </a>
+          </p>
+          <p className="m-0">Mon–Thu 8am–5pm · Fri 7am–3pm · Sat &amp; Sun closed</p>
+          <p className="m-0">Unit 22 The Station, North Point, R102, Ballito, 4420</p>
+        </div>
+
+        <p className="m-0 max-w-[36rem] text-[length:var(--small)] leading-[1.55] text-[color:var(--color-text-muted)]">
+          Practitioner-only resources, pricing and ordering access are restricted to approved
+          healthcare professionals.
         </p>
 
-        <div className="font-jakarta mt-10 flex flex-col gap-2 border-t border-[#ececec] pt-8 text-xs text-[#8b8b8b] sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} Novecy CP KZN. For professional use only.</p>
-          <Link href="/about" className="text-[#00a4e4] hover:underline">Quality &amp; compliance</Link>
-        </div>
+        <p className="m-0 text-[length:var(--small)] text-[color:var(--color-text-muted)]">
+          © {year} Novecy CP KZN
+        </p>
       </div>
     </footer>
   );

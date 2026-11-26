@@ -6,22 +6,23 @@ type Props = {
   className?: string;
 };
 
-export function BrandWordmark({ showTagline = true, className = "" }: Props) {
-  const width = showTagline ? 230 : 170;
+export function BrandWordmark({ showTagline = false, className = "" }: Props) {
+  const height = showTagline ? 2.05 : 1.75;
 
   return (
     <Link
       href="/"
-      className={`group block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00a4e4] focus-visible:ring-offset-2 ${className}`}
+      className={`inline-flex min-w-0 items-center no-underline hover:opacity-85 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[color:var(--color-focus)] ${className}`}
       aria-label="Novecy home"
     >
       <Image
         src="/novecylogo.png"
-        alt="Novecy - pioneers of innovative compounding"
-        width={width}
-        height={106}
+        alt="Novecy"
+        width={showTagline ? 230 : 170}
+        height={showTagline ? 106 : 40}
         priority
-        className="h-auto w-auto max-w-[230px]"
+        className="h-auto w-auto max-w-[min(100%,14rem)] object-contain md:max-w-[15rem]"
+        style={{ height: `${height}rem` }}
       />
     </Link>
   );

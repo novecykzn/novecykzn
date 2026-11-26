@@ -1,128 +1,124 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { Reveal } from "@/components/ui/reveal";
 
 export const metadata: Metadata = {
   title: "About",
 };
 
+const qualityItems = [
+  "SAPC & NDoH-registered and Licenced Facility",
+  "Raw Materials Sourced from SAHPRA-approved, cGWP-licensed Suppliers",
+  "Pharmacopeial-grade Ingredients Supported by Certificates of Analysis",
+  "Validated ISO-classified Environments & Certified Cleanroom Infrastructure",
+  "Pharmacist-led Quality Assurance & Quality Control Processes",
+];
+
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-      <p className="font-jakarta text-center text-xs font-bold uppercase tracking-[0.22em] text-[#5f8f37]">
-        Novecy CP KZN
-      </p>
-      <h1 className="font-nunito mt-3 text-center text-4xl font-extrabold !text-[#234467] sm:text-5xl">
-        About Us
-      </h1>
-
-      <div className="mt-10 grid items-center justify-items-center gap-8 lg:grid-cols-[340px_1fr] lg:justify-items-stretch">
-        <div className="relative aspect-square w-full max-w-[320px] overflow-hidden rounded-[28px] border border-[#d7d7d7] shadow-sm lg:justify-self-start">
-          <Image
-            src="/aboutimage.png"
-            alt="Novecy CP KZN"
-            fill
-            className="object-cover"
-            sizes="(max-width: 1024px) 100vw, 320px"
-            priority
-          />
+    <>
+      <section className="ci-panel border-b border-[color:var(--color-border)]">
+        <div className="ci-container py-[var(--space-8)] text-center">
+          <p className="ci-eyebrow">Novecy CP KZN</p>
+          <h1 className="ci-h1">About us</h1>
         </div>
+      </section>
 
-        <div className="text-center lg:text-left">
-          <h2 className="font-nunito text-2xl font-bold leading-tight !text-[#00a4e4] sm:text-4xl">
-            Led by experience.
-            <br />
-            Built for modern practice.
-          </h2>
-          <div className="font-jakarta mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-[#3a3a3a] lg:mx-0">
-            <p>
-              Novecy CP KZN is guided by an <strong>experienced</strong> pharmacist with a
-              longstanding presence in the industry, bringing trusted insight, professional
-              credibility and a strong understanding of modern pharmaceutical practice.
+      <Reveal>
+        <section className="bg-white">
+          <div className="ci-container grid items-center gap-[var(--space-6)] py-[var(--space-8)] lg:grid-cols-2 lg:gap-[var(--space-7)]">
+            <div className="relative aspect-[4/5] w-full max-w-[28rem] overflow-hidden rounded-[var(--radius-sm)] lg:max-w-none">
+              <Image
+                src="/aboutimage.png"
+                alt="Novecy CP KZN"
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                priority
+              />
+            </div>
+            <div className="max-w-[42rem]">
+              <p className="ci-eyebrow">Leadership</p>
+              <h2 className="ci-h1">
+                Led by experience.
+                <br />
+                Built for modern practice.
+              </h2>
+              <p className="ci-lede mt-[var(--space-5)]">
+                Novecy CP KZN is guided by an{" "}
+                <strong className="font-medium text-[color:var(--novecy-navy)]">experienced</strong>{" "}
+                pharmacist with a longstanding presence in the industry, bringing trusted insight,
+                professional credibility and a strong understanding of modern pharmaceutical
+                practice.
+              </p>
+            </div>
+          </div>
+        </section>
+      </Reveal>
+
+      <hr className="ci-rule" />
+
+      <Reveal delayMs={40}>
+        <section className="ci-panel">
+          <div className="ci-container py-[var(--space-8)] text-center">
+            <p className="ci-h2 mx-auto max-w-[46rem]">
+              Supported by the wider Novecy network, the branch reflects a quality-led approach to
+              compounding designed to support healthcare professionals with confidence.
             </p>
           </div>
-        </div>
-      </div>
+        </section>
+      </Reveal>
 
-      <section className="relative left-1/2 mt-12 w-screen -translate-x-1/2 bg-[#f8fafc] px-6 py-16 sm:px-10 sm:py-20">
-        <p className="font-nunito mx-auto max-w-5xl text-center text-lg font-extrabold leading-tight !text-[#234467] sm:text-2xl">
-          Supported by the wider Novecy network, the branch
-          <br />
-          reflects a quality-led approach to compounding designed
-          <br />
-          to support healthcare professionals with confidence.
-        </p>
-      </section>
+      <hr className="ci-rule" />
 
-      <section className="relative left-1/2 mt-14 w-screen -translate-x-1/2 bg-white px-4 py-4 sm:px-8">
-        <div className="mx-auto max-w-7xl">
-          <h2 className="font-nunito text-center text-2xl font-extrabold leading-[1.1] !text-[#234467] sm:text-4xl">
-            Quality, compliance &amp;
-            <br />
-            <span className="text-[#5f8f37]">professional oversight at every level.</span>
-          </h2>
+      <Reveal delayMs={60}>
+        <section className="bg-white">
+          <div className="ci-container py-[var(--space-8)]">
+            <div className="mx-auto max-w-[52rem] text-center">
+              <p className="ci-eyebrow">Quality &amp; compliance</p>
+              <h2 className="ci-h1">
+                Professional oversight at every level.
+              </h2>
+              <p className="ci-lede mx-auto mt-[var(--space-5)]">
+                Novecy CP KZN operates within a quality-controlled compounding environment shaped by
+                recognised professional standards, regulatory alignment and careful pharmacy
+                oversight.
+              </p>
+            </div>
 
-          <p className="font-jakarta mx-auto mt-8 max-w-4xl text-center text-lg leading-relaxed text-[#2f2f2f]">
-            Novecy CP KZN operates within a quality-controlled compounding environment shaped by
-            recognised professional standards, regulatory alignment and careful pharmacy oversight.
-          </p>
+            <ol className="mx-auto mt-[var(--space-7)] grid max-w-[56rem] list-none gap-[var(--space-4)] p-0 sm:grid-cols-2">
+              {qualityItems.map((item, i) => (
+                <li
+                  key={item}
+                  className="border border-[color:var(--color-border)] bg-[color:var(--novecy-white)] px-[var(--space-5)] py-[var(--space-5)]"
+                >
+                  <span className="block text-[length:var(--eyebrow)] font-medium uppercase tracking-[0.12em] text-[color:var(--novecy-blue)]">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <p className="ci-h3 mt-[var(--space-3)]">{item}</p>
+                </li>
+              ))}
+            </ol>
 
-          <h3 className="font-nunito mt-12 text-center text-2xl font-extrabold leading-tight !text-[#00a4e4] sm:text-3xl">
-            Our approach to compounding is supported by
-          </h3>
-
-          <div className="mt-8 grid gap-5 lg:grid-cols-3">
-            {[
-              "SAPC & NDoH-registered and Licenced Facility",
-              "Raw Materials Sourced from SAHPRA-approved, cGWP-licensed Suppliers",
-              "Pharmacopeial-grade Ingredients Supported by Certificates of Analysis",
-            ].map((item) => (
-              <div
-                key={item}
-                className="font-jakarta flex min-h-[112px] items-center justify-center rounded-[30px] border border-[#dce9c9] bg-[#f7fbe9] px-6 py-5 text-center text-base font-bold leading-snug text-[#234467] sm:text-lg"
-              >
-                {item}
-              </div>
-            ))}
+            <p className="ci-h2 mx-auto mt-[var(--space-8)] max-w-[46rem] text-center">
+              This commitment to quality and governance underpins every formulation prepared through
+              the pharmacy.
+            </p>
           </div>
+        </section>
+      </Reveal>
 
-          <div className="mt-5 grid gap-5 lg:grid-cols-2">
-            {[
-              "Validated ISO-classified Environments & Certified Cleanroom Infrastructure",
-              "Pharmacist-led Quality Assurance & Quality Control Processes",
-            ].map((item) => (
-              <div
-                key={item}
-                className="font-jakarta flex min-h-[112px] items-center justify-center rounded-[30px] border border-[#dce9c9] bg-[#f7fbe9] px-6 py-5 text-center text-base font-bold leading-snug text-[#234467] sm:text-lg"
-              >
-                {item}
-              </div>
-            ))}
+      <Reveal delayMs={80}>
+        <section className="ci-panel--navy">
+          <div className="ci-container flex flex-col items-center py-[var(--space-8)] text-center">
+            <h2 className="ci-h1 text-white">Get in touch with our team of experts</h2>
+            <Link href="/contact" className="ci-btn ci-btn--white ci-btn--large mt-[var(--space-6)]">
+              Contact us
+            </Link>
           </div>
-
-          <p className="font-nunito mx-auto mt-12 max-w-5xl text-center text-2xl font-extrabold leading-tight !text-[#234467] sm:text-3xl">
-            This commitment to quality and governance underpins
-            <br />
-            every formulation prepared through the pharmacy.
-          </p>
-        </div>
-      </section>
-
-      <section className="relative left-1/2 mt-10 w-screen -translate-x-1/2 bg-gradient-to-r from-[#f4faf8] via-white to-[#eef6fd] px-6 py-12 sm:px-10">
-        <div className="mx-auto flex max-w-4xl flex-col items-center">
-          <h3 className="font-nunito text-center text-3xl font-extrabold leading-tight !text-[#00a4e4] sm:text-4xl">
-            Get In Touch With
-            <br />
-            Our Team Of Experts
-          </h3>
-
-          <a
-            href="/contact"
-            className="font-jakarta mt-6 inline-flex min-h-[52px] min-w-[190px] items-center justify-center rounded-full bg-[#00a4e4] px-8 text-lg font-semibold text-white shadow-sm transition-colors hover:bg-[#0090c8]"
-          >
-            Contact Us
-          </a>
-        </div>
-      </section>
-    </div>
+        </section>
+      </Reveal>
+    </>
   );
 }

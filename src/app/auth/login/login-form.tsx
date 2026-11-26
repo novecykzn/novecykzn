@@ -77,10 +77,15 @@ export function LoginForm({
     }
   }
 
+  const fieldClass =
+    "mt-1 w-full rounded-[var(--radius-sm)] border border-[color:var(--color-border)] px-3 py-2 text-sm text-[color:var(--novecy-navy)] outline-none transition focus:border-[color:var(--novecy-blue)] focus:ring-2 focus:ring-[color:color-mix(in_srgb,var(--novecy-blue)_25%,transparent)] disabled:opacity-50";
+
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
+    <form onSubmit={onSubmit} className="mt-6 space-y-4">
       <div>
-        <label className="block text-xs font-medium text-[#6d6e71]">Work email</label>
+        <label className="block text-[length:var(--eyebrow)] font-medium uppercase tracking-[0.12em] text-[color:var(--novecy-blue)]">
+          Work email
+        </label>
         <input
           type="email"
           required
@@ -88,17 +93,19 @@ export function LoginForm({
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           disabled={disabled}
-          className="mt-1 w-full rounded-xl border border-[#d8d8d8] px-3 py-2 text-sm text-[#234467] outline-none transition focus:border-[#00a4e4] focus:ring-2 focus:ring-[#bfe8f8] disabled:opacity-50"
+          className={fieldClass}
         />
       </div>
       <div>
         <div className="flex items-center justify-between gap-3">
-          <label className="block text-xs font-medium text-[#6d6e71]">Password</label>
+          <label className="block text-[length:var(--eyebrow)] font-medium uppercase tracking-[0.12em] text-[color:var(--novecy-blue)]">
+            Password
+          </label>
           <button
             type="button"
             disabled={resetLoading || disabled}
             onClick={onForgotPassword}
-            className="text-xs font-medium text-[#00a4e4] hover:underline disabled:opacity-60"
+            className="text-xs font-medium text-[color:var(--novecy-navy)] underline-offset-[0.18em] hover:underline disabled:opacity-60"
           >
             {resetLoading ? "Sending…" : "Forgot password?"}
           </button>
@@ -111,34 +118,30 @@ export function LoginForm({
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             disabled={disabled}
-            className="w-full rounded-xl border border-[#d8d8d8] px-3 py-2 pr-10 text-sm text-[#234467] outline-none transition focus:border-[#00a4e4] focus:ring-2 focus:ring-[#bfe8f8] disabled:opacity-50"
+            className={`${fieldClass} pr-10`}
           />
           <button
             type="button"
             onClick={() => setShowPassword((v) => !v)}
             disabled={disabled}
             aria-label={showPassword ? "Hide password" : "Show password"}
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 text-xs font-medium text-[#6d6e71] transition hover:text-[#234467] disabled:opacity-50"
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-[var(--radius-sm)] px-2 py-1 text-xs font-medium text-[color:var(--color-text-muted)] transition hover:text-[color:var(--novecy-navy)] disabled:opacity-50"
           >
             {showPassword ? "Hide" : "Show"}
           </button>
         </div>
       </div>
       {notice ? (
-        <p className="text-sm text-[#166534]" role="status">
+        <p className="text-sm text-[color:var(--novecy-navy)]" role="status">
           {notice}
         </p>
       ) : null}
       {message ? (
-        <p className="text-sm text-red-600" role="alert">
+        <p className="text-sm text-red-700" role="alert">
           {message}
         </p>
       ) : null}
-      <button
-        type="submit"
-        disabled={loading || disabled}
-        className="w-full rounded-full bg-[#00a4e4] py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#0090c8] disabled:opacity-60"
-      >
+      <button type="submit" disabled={loading || disabled} className="ci-btn ci-btn--primary w-full disabled:opacity-60">
         {loading ? "Signing in…" : "Sign in"}
       </button>
     </form>

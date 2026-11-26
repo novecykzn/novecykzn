@@ -1,131 +1,141 @@
 import Link from "next/link";
 import Image from "next/image";
 import { HomeHeroSlideshow } from "@/components/marketing/home-hero-slideshow";
+import { Reveal } from "@/components/ui/reveal";
 
 export default function HomePage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-[#d8d8d8] bg-[#030811]">
+      <section
+        className="relative isolate overflow-hidden"
+        aria-labelledby="home-hero-heading"
+        style={{ minHeight: "clamp(24rem, 56vh, 36rem)" }}
+      >
         <HomeHeroSlideshow />
-
-        <div className="absolute inset-0 flex items-center px-6 sm:px-10">
-          <div className="mx-auto w-full max-w-6xl">
-            <div className="w-full max-w-xl rounded-2xl border border-white/20 bg-black/25 px-5 py-7 text-left backdrop-blur-sm sm:max-w-2xl sm:px-6 sm:py-9">
-              <p className="font-jakarta text-xs font-semibold uppercase tracking-[0.2em] text-[#8fe3ff]">
-                Novecy CP KZN
-              </p>
-              <h1 className="font-nunito mt-2 text-2xl font-extrabold leading-tight !text-white drop-shadow sm:text-4xl">
-                Setting a higher standard for pharmaceutical compounding.
-              </h1>
-              <p className="font-jakarta mt-3 max-w-xl text-xs leading-relaxed text-white/90 sm:text-sm">
-                Precision compounding support for healthcare professionals, grounded in quality,
-                clinical responsibility, and reliable turnaround.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="relative overflow-hidden border-b border-[#e0dedf] bg-gradient-to-br from-[#f4faf8] via-white to-[#eef6fd]">
-        <div className="pointer-events-none absolute -right-32 top-0 h-96 w-96 rounded-full bg-[#bee597]/30 blur-3xl" aria-hidden />
-        <div className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-[#67a5be]/20 blur-3xl" aria-hidden />
-        <div className="pointer-events-none absolute left-1/2 top-10 h-64 w-64 -translate-x-1/2 rounded-full bg-[#234467]/10 blur-3xl" aria-hidden />
-        <div className="relative mx-auto max-w-6xl px-4 py-14 text-center sm:px-6 sm:py-20">
-          <p className="font-jakarta text-xs font-bold uppercase tracking-[0.22em] text-[#00a4e4]">
-            Novecy CP KZN
-          </p>
-          <div className="font-jakarta mx-auto mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-[#6d6e71]">
-            <p>
-              Novecy CP KZN partners with healthcare professionals to provide <strong>customised</strong>
-              {" "}compounded medicines for patient-specific treatment requirements where standard
-              manufactured options may not be suitable.
+        <div className="ci-container relative z-[1] flex min-h-[inherit] items-start">
+          <div className="max-w-[34rem] pb-[var(--space-6)] pt-[5.25rem] max-[1024px]:max-w-[36rem] max-[1024px]:pb-[var(--space-6)] max-[1024px]:pt-[var(--space-7)]">
+            <p className="ci-eyebrow">Novecy CP KZN</p>
+            <h1 id="home-hero-heading" className="ci-display mb-[var(--space-5)]">
+              Setting a higher standard for pharmaceutical compounding.
+            </h1>
+            <p className="ci-lede m-0 max-w-[var(--measure)]">
+              Precision compounding support for healthcare professionals, grounded in quality,
+              clinical responsibility, and reliable turnaround.
             </p>
-            <p>
-              Built on clinical expertise, professional pharmacy practice and a commitment to
-              quality-controlled compounding, <strong>Novecy CP KZN offers a trusted, modern approach
-              to pharmaceutical compounding.</strong>
-            </p>
-          </div>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Link href="/contact" className="font-jakarta inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#00a4e4] px-6 py-3 text-sm font-semibold text-white shadow-md transition-colors hover:bg-[#0090c8]">
-              Contact our team
-            </Link>
-            <Link href="/auth/login" className="font-jakarta inline-flex min-h-[44px] items-center justify-center rounded-full border-2 border-[#7dac4a]/45 bg-white px-6 py-3 text-sm font-semibold text-[#335d1f] transition-colors hover:border-[#5f8f37] hover:bg-[#f6fbe9] hover:text-[#335d1f]">
-              Healthcare professional access
-            </Link>
-          </div>
-          <p className="font-jakarta mx-auto mt-8 max-w-2xl text-sm leading-relaxed text-[#00a4e4]">
-            Public website for information and enquiries. Practitioner-only resources, pricing
-            and ordering access are restricted to approved healthcare professionals.
-          </p>
-          <div className="mt-10 grid gap-3 text-left sm:grid-cols-3">
-            <div className="rounded-2xl border border-[#dbeaf2] bg-white/85 p-4">
-              <p className="font-jakarta text-xs font-semibold uppercase tracking-wide text-[#00a4e4]">
-                Clinical focus
-              </p>
-              <p className="mt-1 font-jakarta text-sm text-[#4a4a4a]">
-                Patient-specific treatment support for prescribers and care teams.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-[#dce9c9] bg-[#fbfdf6]/95 p-4">
-              <p className="font-jakarta text-xs font-semibold uppercase tracking-wide text-[#5f8f37]">
-                Quality first
-              </p>
-              <p className="mt-1 font-jakarta text-sm text-[#4a4a4a]">
-                Structured compounding processes with strong quality control oversight.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-[#d6deea] bg-[#f8faff]/95 p-4">
-              <p className="font-jakarta text-xs font-semibold uppercase tracking-wide text-[#234467]">
+            <div className="mt-[var(--space-6)] flex flex-wrap gap-3">
+              <Link href="/contact" className="ci-btn ci-btn--primary">
+                Contact our team
+              </Link>
+              <Link href="/auth/login" className="ci-btn ci-btn--secondary">
                 Professional access
-              </p>
-              <p className="mt-1 font-jakarta text-sm text-[#4a4a4a]">
-                Secure professional portal for approved healthcare professionals.
-              </p>
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="border-b border-[#e0dedf] bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <h2 className="font-nunito text-center text-2xl font-bold leading-tight !text-[#234467] sm:text-4xl">
-            Where standard medicine stops,
-            <br />
-            <span className="text-[#5f8f37]">compounding begins.</span>
-          </h2>
+      <Reveal>
+        <section className="ci-panel border-t border-[color:var(--color-border)]">
+          <div className="ci-container py-[var(--space-8)] text-center">
+            <p className="ci-eyebrow">Who we are</p>
+            <h2 className="ci-h1 mx-auto max-w-[46rem]">
+              Quality-led compounding for KwaZulu-Natal.
+            </h2>
+            <div className="mx-auto mt-[var(--space-5)] grid max-w-[var(--measure-wide)] gap-[var(--space-4)] text-left sm:text-center">
+              <p className="ci-lede mx-auto">
+                Novecy CP KZN partners with healthcare professionals to provide{" "}
+                <strong className="font-medium text-[color:var(--novecy-navy)]">customised</strong>{" "}
+                compounded medicines for patient-specific treatment requirements where standard
+                manufactured options may not be suitable.
+              </p>
+              <p className="ci-lede mx-auto">
+                Built on clinical expertise, professional pharmacy practice and a commitment to
+                quality-controlled compounding, Novecy CP KZN offers a trusted, modern approach to
+                pharmaceutical compounding.
+              </p>
+            </div>
+            <p className="mx-auto mt-[var(--space-5)] max-w-[var(--measure-wide)] text-[length:var(--small)] text-[color:var(--color-text-muted)]">
+              Public website for information and enquiries. Practitioner-only resources, pricing
+              and ordering access are restricted to approved healthcare professionals.
+            </p>
+          </div>
+        </section>
+      </Reveal>
 
-          <div className="mt-10 grid items-center gap-8 lg:grid-cols-[340px_1fr]">
-            <div className="relative h-[280px] overflow-hidden rounded-[18px] border border-[#d7d7d7] shadow-sm">
+      <hr className="ci-rule" />
+
+      <Reveal delayMs={40}>
+        <section className="bg-[color:var(--white)]">
+          <div className="ci-container grid items-center gap-[var(--space-6)] py-[var(--space-8)] lg:grid-cols-2 lg:gap-[var(--space-7)]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-sm)]">
               <Image
                 src="/lab.png"
                 alt="Novecy laboratory"
                 fill
                 className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 340px"
+                sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
-
-            <div className="font-jakarta space-y-6 text-left text-base leading-relaxed text-[#3a3a3a] sm:text-lg">
-              <p>
-                Pharmaceutical compounding creates space for a <strong>more precise</strong> and responsive
-                approach to treatment when standard manufactured medicines do not fully meet
-                clinical requirements.
-              </p>
-              <p>
-                It gives healthcare professionals greater flexibility in how care is tailored —
-                whether that means adjusting strength, refining dosage form, combining ingredients
-                more purposefully or supporting treatment where commercially available options fall
-                short.
-              </p>
-              <p>
-                In a healthcare landscape that increasingly demands individualised care,
-                compounding remains an <strong>essential</strong> part of modern pharmaceutical practice.
-              </p>
+            <div className="max-w-[42rem]">
+              <p className="ci-eyebrow">Compounding</p>
+              <h2 className="ci-h1">
+                Where standard medicine stops, compounding begins.
+              </h2>
+              <div className="mt-[var(--space-5)] grid gap-[var(--space-4)]">
+                <p className="ci-lede">
+                  Pharmaceutical compounding creates space for a{" "}
+                  <strong className="font-medium text-[color:var(--novecy-navy)]">more precise</strong>{" "}
+                  and responsive approach to treatment when standard manufactured medicines do not
+                  fully meet clinical requirements.
+                </p>
+                <p className="ci-lede">
+                  It gives healthcare professionals greater flexibility in how care is tailored —
+                  whether that means adjusting strength, refining dosage form, combining ingredients
+                  more purposefully or supporting treatment where commercially available options fall
+                  short.
+                </p>
+                <p className="ci-lede">
+                  In a healthcare landscape that increasingly demands individualised care,
+                  compounding remains an{" "}
+                  <strong className="font-medium text-[color:var(--novecy-navy)]">essential</strong>{" "}
+                  part of modern pharmaceutical practice.
+                </p>
+              </div>
+              <div className="mt-[var(--space-6)]">
+                <Link href="/services" className="ci-btn ci-btn--primary">
+                  Explore services
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </Reveal>
+
+      <hr className="ci-rule" />
+
+      <Reveal delayMs={80}>
+        <section className="ci-panel--navy">
+          <div className="ci-container flex flex-col items-center py-[var(--space-8)] text-center">
+            <p className="ci-eyebrow ci-eyebrow--on-navy">Connect</p>
+            <h2 className="ci-h1 text-white">Work with Novecy CP KZN.</h2>
+            <p
+              className="mx-auto mt-[var(--space-5)] max-w-[var(--measure-wide)]"
+              style={{ color: "color-mix(in srgb, var(--white) 82%, var(--novecy-grey))" }}
+            >
+              Talk to our team about compounding enquiries, professional access, or how we support
+              practices across KwaZulu-Natal.
+            </p>
+            <div className="mt-[var(--space-6)] flex flex-wrap justify-center gap-3">
+              <Link href="/contact" className="ci-btn ci-btn--white ci-btn--large">
+                Contact us
+              </Link>
+              <Link href="/apply" className="ci-btn ci-btn--large" style={{ color: "var(--white)", boxShadow: "inset 0 0 0 1px color-mix(in srgb, var(--white) 55%, transparent)" }}>
+                Apply for access
+              </Link>
+            </div>
+          </div>
+        </section>
+      </Reveal>
     </>
   );
 }

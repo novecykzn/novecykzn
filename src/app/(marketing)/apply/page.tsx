@@ -7,18 +7,22 @@ export const metadata: Metadata = {
 
 export default function ApplyPage() {
   return (
-    <div className="mx-auto max-w-2xl px-4 py-14 sm:px-6">
-      <p className="font-jakarta text-center text-xs font-bold uppercase tracking-[0.22em] text-[#5f8f37]">
-        Novecy CP KZN
-      </p>
-      <h1 className="mt-3 text-center text-3xl font-semibold text-[#234467]">Apply for portal access</h1>
-      <p className="mt-4 text-center leading-relaxed text-[#5c6b7a]">
-        Complete this form so we can verify your professional registration. Only approved
-        accounts may view pricing and place orders. This site does not sell to the public.
-      </p>
-      <div className="mt-10">
-        <ApplyForm />
-      </div>
-    </div>
+    <>
+      <section className="ci-panel border-b border-[color:var(--color-border)]">
+        <div className="ci-container py-[var(--space-8)] text-center">
+          <p className="ci-eyebrow">Novecy CP KZN</p>
+          <h1 className="ci-h1">Apply for portal access</h1>
+          <p className="ci-lede mx-auto mt-[var(--space-5)] text-center">
+            Complete this form so we can verify your professional registration. Only approved
+            accounts may view pricing and place orders. This site does not sell to the public.
+          </p>
+        </div>
+      </section>
+      <section className="bg-white">
+        <div className="ci-container max-w-[40rem] py-[var(--space-8)]">
+          <ApplyForm />
+        </div>
+      </section>
+    </>
   );
 }
