@@ -40,7 +40,11 @@ export function HomeHeroSlideshow() {
             priority={i === 0}
             quality={100}
             unoptimized={i === 0}
-            className="object-cover object-center"
+            className={
+              i === 0
+                ? "object-cover object-[center_42%]"
+                : "object-cover object-center"
+            }
             sizes="100vw"
           />
         </div>
