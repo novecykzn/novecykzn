@@ -639,13 +639,13 @@
 }
 
 .ci-panels--compact .ci-panel-card .ci-h3 {
-  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
   line-height: 1.25;
 }
 
 .ci-panels--compact .ci-panel-card__meta {
-  font-size: var(--small);
-  letter-spacing: 0.1em;
+  font-size: var(--eyebrow);
+  letter-spacing: 0.12em;
 }
 
 /* Soft intro band embeds grey cards on soft bg → keep grey fill (invert of soft panels) */
