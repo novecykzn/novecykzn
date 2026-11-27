@@ -8,27 +8,12 @@ export const metadata: Metadata = {
 };
 
 const dosageForms = [
-  { n: "01", name: "Capsules", src: "/capsule-icon.png", alt: "Capsules icon" },
-  { n: "02", name: "Oral liquids", src: "/flavored-syrup.png", alt: "Oral liquids icon" },
-  { n: "03", name: "Topical preparations", src: "/cream.png", alt: "Topical preparations icon" },
-  {
-    n: "04",
-    name: "Implants & transdermal preparations",
-    src: "/patch.png",
-    alt: "Implants and transdermal preparations icon",
-  },
-  {
-    n: "05",
-    name: "Sterile & non-sterile injectables",
-    src: "/syringe.png",
-    alt: "Sterile and non-sterile injectables icon",
-  },
-  {
-    n: "06",
-    name: "Sublingual, buccal & rectal dosage forms",
-    src: "/lips.png",
-    alt: "Sublingual, buccal and rectal dosage forms icon",
-  },
+  { n: "01", name: "Capsules" },
+  { n: "02", name: "Oral liquids" },
+  { n: "03", name: "Topical preparations" },
+  { n: "04", name: "Implants & transdermal preparations" },
+  { n: "05", name: "Sterile & non-sterile injectables" },
+  { n: "06", name: "Sublingual, buccal & rectal dosage forms" },
 ] as const;
 
 const applications = [
@@ -98,29 +83,23 @@ export default function ServicesPage() {
       <hr className="ci-rule" />
 
       <Reveal delayMs={40}>
-        <section className="ci-panels" aria-labelledby="dosage-heading">
+        {/* Global LocationsSection pattern: numbers + titles, hairline column dividers, no icons */}
+        <section className="ci-dosage" aria-labelledby="dosage-heading">
           <div className="ci-container">
-            <div className="ci-panels__header">
+            <div className="ci-dosage__header">
               <p className="ci-eyebrow ci-eyebrow--accent">Dosage forms</p>
               <h2 id="dosage-heading" className="ci-h2">
                 Dosage forms include
               </h2>
             </div>
-            <div className="ci-panels__grid ci-panels__grid--3">
+            <ul className="ci-dosage__grid">
               {dosageForms.map((item) => (
-                <article key={item.n} className="ci-panel-card" style={{ background: "var(--novecy-white)" }}>
-                  <p className="ci-panel-card__meta">{item.n}</p>
-                  <Image
-                    src={item.src}
-                    alt={item.alt}
-                    width={48}
-                    height={48}
-                    className="h-12 w-12 object-contain"
-                  />
-                  <h3 className="ci-h3">{item.name}</h3>
-                </article>
+                <li key={item.n} className="ci-dosage__item">
+                  <span className="ci-dosage__number">{item.n}</span>
+                  <span className="ci-dosage__title">{item.name}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
       </Reveal>
