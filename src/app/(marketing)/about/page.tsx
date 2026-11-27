@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { PanelGrid } from "@/components/marketing/panel-grid";
 import { Reveal } from "@/components/ui/reveal";
 
 export const metadata: Metadata = {
@@ -97,6 +98,7 @@ export default function AboutPage() {
       <hr className="ci-rule" />
 
       <Reveal delayMs={60}>
+        {/* White page + grey cards — invert of Global soft/white Our Values */}
         <section className="ci-panels" id="quality" aria-labelledby="quality-heading">
           <div className="ci-container">
             <div className="ci-panels__header">
@@ -110,17 +112,17 @@ export default function AboutPage() {
                 oversight.
               </p>
             </div>
-            <div className="ci-panels__grid ci-panels__grid--2">
+            <PanelGrid className="ci-panels__grid ci-panels__grid--five" equalize="last">
               {qualityItems.map((item) => (
-                <article key={item.n} className="ci-panel-card" style={{ background: "var(--novecy-white)" }}>
+                <article key={item.n} className="ci-panel-card">
                   <p className="ci-panel-card__meta">
                     {item.n} / {item.title}
                   </p>
                   <h3 className="ci-h3">{item.title}</h3>
-                  <p>{item.body}</p>
+                  <p className="ci-panel-card__body">{item.body}</p>
                 </article>
               ))}
-            </div>
+            </PanelGrid>
           </div>
         </section>
       </Reveal>
