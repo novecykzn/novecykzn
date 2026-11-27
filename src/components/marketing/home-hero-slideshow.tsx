@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const slides = [
-  { src: "/hero-1.png", alt: "Novecy compounding laboratory" },
+  { src: "/hero-1-v2.png", alt: "Amber vial on compounding sealing equipment" },
   { src: "/hero-2.png", alt: "Novecy pharmaceutical preparations" },
   { src: "/hero-3.png", alt: "Novecy quality-led compounding" },
 ];
@@ -38,7 +38,9 @@ export function HomeHeroSlideshow() {
             alt={slide.alt}
             fill
             priority={i === 0}
-            className="object-cover object-right max-[1024px]:object-center"
+            quality={100}
+            unoptimized={i === 0}
+            className="object-cover object-center"
             sizes="100vw"
           />
         </div>
