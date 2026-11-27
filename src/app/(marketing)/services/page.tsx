@@ -47,7 +47,7 @@ export default function ServicesPage() {
         <section className="ci-editorial ci-editorial--intro" id="services-intro" aria-labelledby="services-intro-heading">
           <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
             <div className="ci-editorial__stack">
-              <p className="ci-eyebrow">Services</p>
+              <p className="ci-eyebrow ci-eyebrow--accent">Services</p>
               <h1 id="services-intro-heading" className="ci-h1">
                 A broad scope of compounding services.
               </h1>
@@ -66,7 +66,7 @@ export default function ServicesPage() {
         <section className="ci-image-text ci-image-text--soft" aria-labelledby="services-scope-heading">
           <div className="ci-container ci-image-text__grid ci-image-text__grid--reverse">
             <div className="ci-image-text__copy">
-              <p className="ci-eyebrow">Compounding</p>
+              <p className="ci-eyebrow ci-eyebrow--accent">Compounding</p>
               <h2 id="services-scope-heading" className="ci-h1">
                 Formulations for clinical need.
               </h2>
@@ -101,8 +101,8 @@ export default function ServicesPage() {
         <section className="ci-panels" aria-labelledby="dosage-heading">
           <div className="ci-container">
             <div className="ci-panels__header">
-              <p className="ci-eyebrow">Dosage forms</p>
-              <h2 id="dosage-heading" className="ci-h1">
+              <p className="ci-eyebrow ci-eyebrow--accent">Dosage forms</p>
+              <h2 id="dosage-heading" className="ci-h2">
                 Dosage forms include
               </h2>
             </div>
@@ -131,8 +131,8 @@ export default function ServicesPage() {
         <section className="ci-panels ci-panels--soft" aria-labelledby="applications-heading">
           <div className="ci-container">
             <div className="ci-panels__header">
-              <p className="ci-eyebrow">Applications</p>
-              <h2 id="applications-heading" className="ci-h1">
+              <p className="ci-eyebrow ci-eyebrow--accent">Applications</p>
+              <h2 id="applications-heading" className="ci-h2">
                 Areas of application may include
               </h2>
             </div>

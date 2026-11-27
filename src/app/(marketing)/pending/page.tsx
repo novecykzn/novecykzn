@@ -4,7 +4,7 @@ export default function PendingPage() {
   return (
     <section className="ci-panel">
       <div className="ci-container max-w-[40rem] py-[var(--space-8)]">
-        <p className="ci-eyebrow">Novecy CP KZN</p>
+        <p className="ci-eyebrow ci-eyebrow--accent">Novecy CP KZN</p>
         <h1 className="ci-h1">Account pending approval</h1>
         <p className="ci-lede mt-[var(--space-5)]">
           Your profile is registered but not yet cleared for ordering. If you recently submitted an

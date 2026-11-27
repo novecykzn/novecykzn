@@ -35,7 +35,7 @@ export default function HomePage() {
         <section className="ci-image-text ci-image-text--soft" id="who-we-are" aria-labelledby="who-we-are-heading">
           <div className="ci-container ci-image-text__grid ci-image-text__grid--reverse">
             <div className="ci-image-text__copy">
-              <p className="ci-eyebrow">Who we are</p>
+              <p className="ci-eyebrow ci-eyebrow--accent">Who we are</p>
               <h2 id="who-we-are-heading" className="ci-h1">
                 Expertise with purpose.
               </h2>
@@ -74,7 +74,7 @@ export default function HomePage() {
         <section className="ci-image-text" id="compounding" aria-labelledby="compounding-heading">
           <div className="ci-container ci-image-text__grid">
             <div className="ci-image-text__copy">
-              <p className="ci-eyebrow">Understanding compounding</p>
+              <p className="ci-eyebrow ci-eyebrow--accent">Understanding compounding</p>
               <h2 id="compounding-heading" className="ci-h1">
                 Where standard medicine stops, compounding begins.
               </h2>
@@ -118,8 +118,8 @@ export default function HomePage() {
         <section className="ci-panels ci-panels--soft" aria-labelledby="focus-heading">
           <div className="ci-container">
             <div className="ci-panels__header">
-              <p className="ci-eyebrow">Our focus</p>
-              <h2 id="focus-heading" className="ci-h1">
+              <p className="ci-eyebrow ci-eyebrow--accent">Our focus</p>
+              <h2 id="focus-heading" className="ci-h2">
                 Clinical care. Quality first. Professional access.
               </h2>
               <p className="ci-lede" style={{ textAlign: "center" }}>

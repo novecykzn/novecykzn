@@ -13,7 +13,7 @@ export default function ApplyPage() {
         <section className="ci-editorial ci-editorial--intro ci-editorial--soft" aria-labelledby="apply-intro-heading">
           <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
             <div className="ci-editorial__stack">
-              <p className="ci-eyebrow">Professional access</p>
+              <p className="ci-eyebrow ci-eyebrow--accent">Professional access</p>
               <h1 id="apply-intro-heading" className="ci-h1">
                 Apply for portal access.
               </h1>

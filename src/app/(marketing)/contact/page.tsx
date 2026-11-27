@@ -19,7 +19,7 @@ export default function ContactPage() {
         >
           <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
             <div className="ci-editorial__stack">
-              <p className="ci-eyebrow">Contact</p>
+              <p className="ci-eyebrow ci-eyebrow--accent">Contact</p>
               <h1 id="contact-intro-heading" className="ci-h1">
                 Contact &amp; enquiries.
               </h1>
@@ -82,8 +82,8 @@ export default function ContactPage() {
         <section className="ci-editorial ci-editorial--soft" aria-labelledby="visit-heading">
           <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
             <div className="ci-editorial__stack">
-              <p className="ci-eyebrow">Visit</p>
-              <h2 id="visit-heading" className="ci-h1">
+              <p className="ci-eyebrow ci-eyebrow--accent">Visit</p>
+              <h2 id="visit-heading" className="ci-h2">
                 Ballito, KwaZulu-Natal.
               </h2>
               <div className="ci-editorial__copy">

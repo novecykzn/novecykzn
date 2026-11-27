@@ -101,6 +101,7 @@ textarea {
   padding-inline: var(--gutter);
 }
 
+/* Default = Global Eyebrow muted; --accent = Structural Blue */
 .ci-eyebrow {
   margin: 0 0 var(--space-4);
   font-family: var(--font-body);
@@ -108,6 +109,10 @@ textarea {
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  color: color-mix(in srgb, var(--novecy-navy) 65%, var(--novecy-grey));
+}
+
+.ci-eyebrow--accent {
   color: var(--novecy-blue);
 }
 
@@ -115,6 +120,7 @@ textarea {
   color: var(--white);
 }
 
+/* Hero / DisplayHeading only — Global --display */
 .ci-display {
   margin: 0;
   font-family: var(--font-display);
@@ -127,6 +133,7 @@ textarea {
   overflow-wrap: break-word;
 }
 
+/* Page / major openers — Global SectionHeading.display (= --h1) */
 .ci-h1 {
   margin: 0;
   font-family: var(--font-display);
@@ -138,6 +145,7 @@ textarea {
   text-wrap: balance;
 }
 
+/* Mid sections — Global SectionHeading default (= --h2) */
 .ci-h2 {
   margin: 0;
   font-family: var(--font-display);
@@ -161,8 +169,10 @@ textarea {
 
 .ci-lede {
   margin: 0;
-  color: var(--color-text-muted);
   max-width: var(--measure-wide);
+  color: var(--color-text-muted);
+  font-size: var(--body);
+  line-height: 1.65;
 }
 
 .ci-btn {

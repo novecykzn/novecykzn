@@ -17,7 +17,7 @@ export default function ForProvidersPage() {
         >
           <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
             <div className="ci-editorial__stack">
-              <p className="ci-eyebrow">Healthcare professionals</p>
+              <p className="ci-eyebrow ci-eyebrow--accent">Healthcare professionals</p>
               <h1 id="providers-intro-heading" className="ci-h1">
                 Built for professional practice.
               </h1>
@@ -58,8 +58,8 @@ export default function ForProvidersPage() {
         <section className="ci-editorial" aria-labelledby="apply-heading">
           <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
             <div className="ci-editorial__stack">
-              <p className="ci-eyebrow">Portal access</p>
-              <h2 id="apply-heading" className="ci-h1">
+              <p className="ci-eyebrow ci-eyebrow--accent">Portal access</p>
+              <h2 id="apply-heading" className="ci-h2">
                 Need a new account?
               </h2>
               <div className="ci-editorial__copy">

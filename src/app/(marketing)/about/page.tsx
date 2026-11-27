@@ -42,7 +42,7 @@ export default function AboutPage() {
         <section className="ci-editorial ci-editorial--intro" id="about-intro" aria-labelledby="about-intro-heading">
           <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
             <div className="ci-editorial__stack">
-              <p className="ci-eyebrow">About us</p>
+              <p className="ci-eyebrow ci-eyebrow--accent">About us</p>
               {/* Global page openers use SectionHeading display = --h1, not hero --display */}
               <h1 id="about-intro-heading" className="ci-h1">
                 Led by experience. Built for modern practice.
@@ -78,7 +78,7 @@ export default function AboutPage() {
         <section className="ci-editorial ci-editorial--soft" id="our-story" aria-labelledby="our-story-heading">
           <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
             <div className="ci-editorial__stack">
-              <p className="ci-eyebrow">Our story</p>
+              <p className="ci-eyebrow ci-eyebrow--accent">Our story</p>
               <h2 id="our-story-heading" className="ci-h1">
                 Supported by the wider Novecy network.
               </h2>
@@ -100,7 +100,7 @@ export default function AboutPage() {
         <section className="ci-panels" id="quality" aria-labelledby="quality-heading">
           <div className="ci-container">
             <div className="ci-panels__header">
-              <p className="ci-eyebrow">Quality &amp; compliance</p>
+              <p className="ci-eyebrow ci-eyebrow--accent">Quality &amp; compliance</p>
               <h2 id="quality-heading" className="ci-h1">
                 Professional oversight at every level.
               </h2>

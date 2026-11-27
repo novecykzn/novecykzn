@@ -18,7 +18,7 @@ export default async function LoginPage({
           <BrandWordmark priority />
         </div>
         <div className="ci-auth__card">
-          <p className="ci-eyebrow">Professional access</p>
+          <p className="ci-eyebrow ci-eyebrow--accent">Professional access</p>
           <h1 className="ci-h2">Professional login</h1>
           <p className="ci-auth__lede">
             Approved healthcare professionals only. Public visitors cannot place orders.

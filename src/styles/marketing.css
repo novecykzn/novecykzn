@@ -267,6 +267,8 @@
 .ci-image-text__body p {
   margin: 0;
   color: var(--color-text-muted);
+  font-size: var(--body);
+  line-height: 1.65;
 }
 
 .ci-image-text__media {
@@ -352,15 +354,15 @@
 }
 
 /*
- * Centered stack: center children so body never left-biases under a wide
- * headline (fit-content + stretch left-aligned capped copy before).
+ * Global headingStack: width: fit-content so headlines don't inflate to a
+ * fixed 52rem column (that made KZN read oversized vs Global).
  */
 .ci-editorial__stack {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;
-  max-width: min(100%, 52rem);
+  width: fit-content;
+  max-width: 100%;
   text-align: center;
   gap: 0;
 }
@@ -369,7 +371,7 @@
 .ci-editorial__inner--center .ci-editorial__stack .ci-h2,
 .ci-editorial__inner--center .ci-editorial__stack .ci-display {
   margin-bottom: var(--space-5);
-  max-width: 100%;
+  max-width: min(100%, 40rem);
 }
 
 .ci-editorial__copy {
@@ -383,6 +385,8 @@
 .ci-editorial__copy p {
   margin: 0;
   color: var(--color-text-muted);
+  font-size: var(--body);
+  line-height: 1.65;
 }
 
 .ci-editorial--navy .ci-editorial__copy p {
@@ -398,16 +402,15 @@
   width: 100%;
 }
 
-/* Centered statement line (story/quality closing lines) */
+/* Centered statement line (story/quality closing lines) — Global mid H2 */
 .ci-statement {
-  margin: 0;
-  max-width: var(--measure-wide);
-  margin-inline: auto;
+  margin: 0 auto;
+  max-width: var(--measure);
   text-align: center;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--h2);
-  line-height: 1.15;
+  line-height: 1.25;
   letter-spacing: var(--tracking-heading);
   color: var(--novecy-navy);
   text-wrap: balance;
@@ -557,13 +560,18 @@
 }
 
 .ci-panels__header {
-  max-width: 48rem;
+  max-width: var(--measure-wide);
   margin-inline: auto;
   margin-bottom: var(--space-6);
   text-align: center;
   display: grid;
   gap: var(--space-4);
   justify-items: center;
+}
+
+.ci-panels__header .ci-h1,
+.ci-panels__header .ci-h2 {
+  max-width: 100%;
 }
 
 .ci-panels__grid {
