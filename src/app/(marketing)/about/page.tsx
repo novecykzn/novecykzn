@@ -62,8 +62,8 @@ export default function AboutPage() {
       <Reveal delayMs={20}>
         <div className="ci-story-band">
           <Image
-            src="/aboutimage.png"
-            alt="Novecy CP KZN"
+            src="/about-image-1.png"
+            alt="Organized compounding pharmacy storage at Novecy CP KZN"
             fill
             priority
             className="object-cover"
