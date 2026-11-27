@@ -256,8 +256,7 @@
 .ci-image-text__copy {
   display: grid;
   gap: var(--space-5);
-  /* Wide enough for single-line H1s like “Built for professional practice.” */
-  max-width: min(100%, 48rem);
+  max-width: 42rem;
 }
 
 .ci-image-text__body {
@@ -385,6 +384,11 @@
 .ci-editorial__inner--center .ci-editorial__stack .ci-display {
   margin-bottom: var(--space-5);
   max-width: min(100%, 40rem);
+}
+
+/* Allow forced single-line headlines to use their natural width */
+.ci-editorial__inner--center .ci-editorial__stack .ci-h1--single-line {
+  max-width: none;
 }
 
 .ci-editorial__copy {
