@@ -534,20 +534,25 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--novecy-blue) 22%, transparent);
 }
 
-/* —— Full-bleed story band —— */
+/*
+ * Full-bleed story band.
+ * Source photos are ~16:9; the old 21/9 + max-height 28rem crop made rooms look
+ * heavily zoomed. Use 16/9 with a taller cap so more of the frame shows while
+ * staying a landscape band (Global still uses 21/9 — KZN needs less crop).
+ */
 .ci-story-band {
   position: relative;
   width: 100%;
-  aspect-ratio: 21 / 9;
-  min-height: clamp(12rem, 28vw, 22rem);
-  max-height: 28rem;
+  aspect-ratio: 16 / 9;
+  min-height: clamp(14rem, 40vw, 32rem);
+  max-height: 40rem;
   overflow: hidden;
   background: var(--novecy-white);
 }
 
 .ci-story-band img {
   object-fit: cover;
-  object-position: center;
+  object-position: center center;
 }
 
 /* —— Soft panel grids (PurposePromise-style) —— */
