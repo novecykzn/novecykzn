@@ -78,7 +78,7 @@ export default function ContactPage() {
         <section className="ci-editorial ci-editorial--soft" aria-labelledby="visit-heading">
           <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
             <div className="ci-editorial__stack">
-              <p className="ci-eyebrow ci-eyebrow--accent">Visit</p>
+              <p className="ci-eyebrow ci-eyebrow--accent">Our location</p>
               <h2 id="visit-heading" className="ci-h2">
                 Ballito, KwaZulu-Natal.
               </h2>
