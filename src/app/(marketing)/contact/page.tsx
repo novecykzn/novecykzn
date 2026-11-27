@@ -28,10 +28,6 @@ export default function ContactPage() {
                   For general enquiries, practitioner support or further information about Novecy CP
                   KZN, our team is available to assist directly.
                 </p>
-                <p>
-                  Healthcare professionals are welcome to contact the pharmacy regarding compounding
-                  enquiries, access requests and general support.
-                </p>
               </div>
             </div>
           </div>
