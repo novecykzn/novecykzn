@@ -84,7 +84,7 @@ export default function ServicesPage() {
 
       <Reveal delayMs={40}>
         {/* Grey boxes, 3 per row, numbers + titles only (no icons) */}
-        <section className="ci-panels" aria-labelledby="dosage-heading">
+        <section className="ci-panels ci-panels--compact" aria-labelledby="dosage-heading">
           <div className="ci-container">
             <div className="ci-panels__header">
               <p className="ci-eyebrow ci-eyebrow--accent">Dosage forms</p>

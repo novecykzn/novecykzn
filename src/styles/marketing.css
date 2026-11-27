@@ -631,6 +631,23 @@
   background: var(--white);
 }
 
+/* Compact grey boxes (dosage forms) — smaller pad/height/type */
+.ci-panels--compact .ci-panel-card {
+  gap: var(--space-2);
+  min-height: clamp(8.5rem, 14vw, 11.5rem);
+  padding: clamp(1.1rem, 2vw, 1.5rem) clamp(1rem, 1.8vw, 1.35rem);
+}
+
+.ci-panels--compact .ci-panel-card .ci-h3 {
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  line-height: 1.25;
+}
+
+.ci-panels--compact .ci-panel-card__meta {
+  font-size: var(--small);
+  letter-spacing: 0.1em;
+}
+
 /* Soft intro band embeds grey cards on soft bg → keep grey fill (invert of soft panels) */
 .ci-editorial--soft .ci-panel-card {
   background: var(--white);
