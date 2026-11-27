@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 const slides = [
   { src: "/hero-1-v2.png", alt: "Amber vial on compounding sealing equipment" },
-  { src: "/hero-2.png", alt: "Novecy pharmaceutical preparations" },
+  { src: "/hero-2-v2.png", alt: "Pink solution stirring in a laboratory beaker" },
   { src: "/hero-3.png", alt: "Novecy quality-led compounding" },
 ];
 
@@ -39,12 +39,8 @@ export function HomeHeroSlideshow() {
             fill
             priority={i === 0}
             quality={100}
-            unoptimized={i === 0}
-            className={
-              i === 0
-                ? "object-cover object-top"
-                : "object-cover object-center"
-            }
+            unoptimized={i <= 1}
+            className="object-cover object-center"
             sizes="100vw"
           />
         </div>
