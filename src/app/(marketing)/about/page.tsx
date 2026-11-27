@@ -42,6 +42,7 @@ export default function AboutPage() {
         <section className="ci-editorial ci-editorial--intro" id="about-intro" aria-labelledby="about-intro-heading">
           <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
             <div className="ci-editorial__stack">
+              <p className="ci-eyebrow">About us</p>
               {/* Global page openers use SectionHeading display = --h1, not hero --display */}
               <h1 id="about-intro-heading" className="ci-h1">
                 Led by experience. Built for modern practice.
