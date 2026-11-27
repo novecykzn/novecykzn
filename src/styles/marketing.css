@@ -321,8 +321,13 @@
   padding-block: var(--space-6) var(--space-7);
 }
 
+/*
+ * Soft statement band — balanced vertical padding (no min-height/flex-center;
+ * that left a large empty gap above the short quote).
+ */
 .ci-editorial--statement {
-  padding-block: var(--space-9) var(--space-8);
+  padding-block: var(--space-7) var(--space-7);
+  box-sizing: border-box;
 }
 
 .ci-editorial--soft {
@@ -402,15 +407,26 @@
   width: 100%;
 }
 
-/* Centered statement line (story/quality closing lines) — Global mid H2 */
+/*
+ * Soft-band pull quote — Global Radical Clarity scale.
+ * Use --h2 (not --display/--h1) so it reads as editorial copy, not a zoomed hero line.
+ * Cap to measure-wide so the line wraps cleanly inside the soft band.
+ */
+.ci-editorial__stack--statement {
+  width: 100%;
+  max-width: var(--measure-wide);
+  align-items: center;
+}
+
 .ci-statement {
-  margin: 0 auto;
-  max-width: var(--measure);
+  margin: 0;
+  width: 100%;
+  max-width: var(--measure-wide);
   text-align: center;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--h2);
-  line-height: 1.25;
+  line-height: 1.35;
   letter-spacing: var(--tracking-heading);
   color: var(--novecy-navy);
   text-wrap: balance;

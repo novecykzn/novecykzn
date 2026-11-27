@@ -46,7 +46,9 @@ export default function AboutPage() {
               <p className="ci-eyebrow ci-eyebrow--accent">About us</p>
               {/* Global page openers use SectionHeading display = --h1, not hero --display */}
               <h1 id="about-intro-heading" className="ci-h1">
-                Led by experience. Built for modern practice.
+                Led by experience.
+                <br />
+                Built for modern practice.
               </h1>
               <div className="ci-editorial__copy">
                 <p>
@@ -132,16 +134,18 @@ export default function AboutPage() {
       <hr className="ci-rule" />
 
       <Reveal delayMs={70}>
-        {/* Own full soft band — Global soft panel, not a line floating into Connect */}
+        {/* Soft grey editorial band — Global statement density, not a thin strip */}
         <section
           className="ci-editorial ci-editorial--statement ci-editorial--soft"
           aria-labelledby="quality-statement"
         >
           <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
-            <p id="quality-statement" className="ci-statement">
-              This commitment to quality and governance underpins every formulation prepared through
-              the pharmacy.
-            </p>
+            <div className="ci-editorial__stack ci-editorial__stack--statement">
+              <p id="quality-statement" className="ci-statement">
+                This commitment to quality and governance underpins every formulation prepared
+                through the pharmacy.
+              </p>
+            </div>
           </div>
         </section>
       </Reveal>
