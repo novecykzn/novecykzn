@@ -83,23 +83,23 @@ export default function ServicesPage() {
       <hr className="ci-rule" />
 
       <Reveal delayMs={40}>
-        {/* Global LocationsSection pattern: numbers + titles, hairline column dividers, no icons */}
-        <section className="ci-dosage" aria-labelledby="dosage-heading">
+        {/* Grey boxes, 3 per row, numbers + titles only (no icons) */}
+        <section className="ci-panels" aria-labelledby="dosage-heading">
           <div className="ci-container">
-            <div className="ci-dosage__header">
+            <div className="ci-panels__header">
               <p className="ci-eyebrow ci-eyebrow--accent">Dosage forms</p>
               <h2 id="dosage-heading" className="ci-h2">
                 Dosage forms include
               </h2>
             </div>
-            <ul className="ci-dosage__grid">
+            <div className="ci-panels__grid ci-panels__grid--3">
               {dosageForms.map((item) => (
-                <li key={item.n} className="ci-dosage__item">
-                  <span className="ci-dosage__number">{item.n}</span>
-                  <span className="ci-dosage__title">{item.name}</span>
-                </li>
+                <article key={item.n} className="ci-panel-card">
+                  <p className="ci-panel-card__meta">{item.n}</p>
+                  <h3 className="ci-h3">{item.name}</h3>
+                </article>
               ))}
-            </ul>
+            </div>
           </div>
         </section>
       </Reveal>
