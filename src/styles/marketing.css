@@ -322,11 +322,11 @@
 }
 
 /*
- * Soft statement band — balanced vertical padding (no min-height/flex-center;
- * that left a large empty gap above the short quote).
+ * Soft statement band — optically balanced (serif quote reads top-heavy
+ * with equal padding, so top is tighter than bottom).
  */
 .ci-editorial--statement {
-  padding-block: var(--space-7) var(--space-7);
+  padding-block: var(--space-5) var(--space-7);
   box-sizing: border-box;
 }
 
