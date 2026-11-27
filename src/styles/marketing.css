@@ -166,12 +166,13 @@
   position: relative;
   isolation: isolate;
   /*
-   * Taller band (~16:9 at common desktop widths) so 1920×1080 hero photos
-   * aren’t heavily cropped by object-cover (felt “zoomed”).
+   * Match ~16:9 source photos so object-cover crops less (was a short
+   * 56vh band that made the capping-machine shot feel zoomed).
    */
-  min-height: clamp(28rem, 68vh, 46rem);
+  width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: min(46rem, 78vh);
+  min-height: clamp(26rem, 52vw, 50rem);
+  max-height: none;
   padding-block: 0;
   overflow: hidden;
 }
