@@ -107,7 +107,7 @@ export default function ServicesPage() {
       <hr className="ci-rule" />
 
       <Reveal delayMs={60}>
-        <section className="ci-panels ci-panels--compact" aria-labelledby="applications-heading">
+        <section className="ci-panels ci-panels--soft ci-panels--compact" aria-labelledby="applications-heading">
           <div className="ci-container">
             <div className="ci-panels__header">
               <p className="ci-eyebrow ci-eyebrow--accent">Applications</p>
