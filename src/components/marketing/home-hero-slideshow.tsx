@@ -42,7 +42,7 @@ export function HomeHeroSlideshow() {
             unoptimized={i === 0}
             className={
               i === 0
-                ? "object-cover object-[center_42%]"
+                ? "object-cover object-top"
                 : "object-cover object-center"
             }
             sizes="100vw"
