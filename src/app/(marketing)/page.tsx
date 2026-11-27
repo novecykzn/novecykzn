@@ -21,14 +21,14 @@ export default function HomePage() {
       </section>
 
       <Reveal>
-        <section className="ci-image-text ci-image-text--soft" id="who-we-are" aria-labelledby="who-we-are-heading">
-          <div className="ci-container ci-image-text__grid ci-image-text__grid--reverse">
-            <div className="ci-image-text__copy">
-              <p className="ci-eyebrow ci-eyebrow--accent">Who we are</p>
-              <h2 id="who-we-are-heading" className="ci-h1">
-                Expertise with purpose.
-              </h2>
-              <div className="ci-image-text__body">
+        {/* Under-hero intro — old screenshot copy, Radical Clarity (no blue/green gradient) */}
+        <section className="ci-editorial ci-editorial--soft" id="who-we-are" aria-labelledby="who-we-are-heading">
+          <div className="ci-container ci-editorial__inner ci-editorial__inner--center">
+            <div className="ci-editorial__stack">
+              <p className="ci-eyebrow ci-eyebrow--accent" id="who-we-are-heading">
+                Novecy CP KZN
+              </p>
+              <div className="ci-editorial__copy">
                 <p>
                   Novecy CP KZN partners with healthcare professionals to provide customised
                   compounded medicines for patient-specific treatment requirements where standard
@@ -40,18 +40,48 @@ export default function HomePage() {
                   pharmaceutical compounding.
                 </p>
               </div>
-              <Link href="/about" className="ci-btn ci-btn--primary ci-btn--large">
-                Learn about Novecy CP KZN
-              </Link>
+              <div className="ci-editorial__actions">
+                <Link href="/contact" className="ci-btn ci-btn--primary ci-btn--large">
+                  Contact our team
+                </Link>
+                <Link href="/auth/login" className="ci-btn ci-btn--secondary ci-btn--large">
+                  Healthcare professional access
+                </Link>
+              </div>
+              <p className="ci-note">
+                Public website for information and enquiries. Practitioner-only resources, pricing and
+                ordering access are restricted to approved healthcare professionals.
+              </p>
             </div>
-            <div className="ci-image-text__media">
-              <Image
-                src="/aboutimage.png"
-                alt="Novecy CP KZN compounding environment"
-                fill
-                className="object-cover"
-                sizes="(max-width: 960px) 100vw, 50vw"
-              />
+          </div>
+
+          <div className="ci-container" style={{ marginTop: "var(--space-7)" }}>
+            <div className="ci-panels__grid ci-panels__grid--3">
+              {[
+                {
+                  n: "01",
+                  title: "Clinical focus",
+                  body: "Patient-specific treatment support for prescribers and care teams.",
+                },
+                {
+                  n: "02",
+                  title: "Quality first",
+                  body: "Structured compounding processes with strong quality control oversight.",
+                },
+                {
+                  n: "03",
+                  title: "Professional access",
+                  body: "Secure professional portal for approved healthcare professionals.",
+                },
+              ].map((item) => (
+                <article key={item.n} className="ci-panel-card">
+                  <p className="ci-panel-card__meta">
+                    {item.n} / {item.title}
+                  </p>
+                  <h3 className="ci-h3">{item.title}</h3>
+                  <p>{item.body}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -96,57 +126,6 @@ export default function HomePage() {
                 className="object-cover"
                 sizes="(max-width: 960px) 100vw, 50vw"
               />
-            </div>
-          </div>
-        </section>
-      </Reveal>
-
-      <hr className="ci-rule" />
-
-      <Reveal delayMs={60}>
-        <section className="ci-panels ci-panels--soft" aria-labelledby="focus-heading">
-          <div className="ci-container">
-            <div className="ci-panels__header">
-              <p className="ci-eyebrow ci-eyebrow--accent">Our focus</p>
-              <h2 id="focus-heading" className="ci-h2">
-                Clinical care. Quality first. Professional access.
-              </h2>
-              <p className="ci-lede" style={{ textAlign: "center" }}>
-                Public information and enquiries sit alongside a secure professional portal for
-                approved healthcare professionals.
-              </p>
-            </div>
-            <div className="ci-panels__grid ci-panels__grid--3">
-              {[
-                {
-                  n: "01",
-                  title: "Clinical focus",
-                  body: "Patient-specific treatment support for prescribers and care teams.",
-                },
-                {
-                  n: "02",
-                  title: "Quality first",
-                  body: "Structured compounding processes with strong quality control oversight.",
-                },
-                {
-                  n: "03",
-                  title: "Professional access",
-                  body: "Secure professional portal for approved healthcare professionals.",
-                },
-              ].map((item) => (
-                <article key={item.n} className="ci-panel-card">
-                  <p className="ci-panel-card__meta">
-                    {item.n} / {item.title}
-                  </p>
-                  <h3 className="ci-h3">{item.title}</h3>
-                  <p>{item.body}</p>
-                </article>
-              ))}
-            </div>
-            <div className="mt-[var(--space-6)] flex justify-center">
-              <Link href="/for-providers" className="ci-btn ci-btn--primary ci-btn--large">
-                For healthcare professionals
-              </Link>
             </div>
           </div>
         </section>

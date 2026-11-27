@@ -619,6 +619,14 @@
   background: var(--white);
 }
 
+/* Soft intro band embeds grey cards on soft bg → keep grey fill (invert of soft panels) */
+.ci-editorial--soft .ci-panel-card {
+  background: var(--white);
+  min-height: clamp(10rem, 18vw, 14rem);
+  padding: clamp(1.35rem, 2.5vw, 2rem) clamp(1.25rem, 2.2vw, 1.75rem);
+  gap: var(--space-3);
+}
+
 .ci-panel-card__meta {
   margin: 0;
   font-size: var(--eyebrow);

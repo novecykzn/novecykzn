@@ -175,6 +175,15 @@ textarea {
   line-height: 1.65;
 }
 
+.ci-note {
+  margin: var(--space-6) 0 0;
+  max-width: var(--measure-wide);
+  font-size: var(--small);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
 .ci-btn {
   display: inline-flex;
   align-items: center;
