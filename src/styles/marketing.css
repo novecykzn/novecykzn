@@ -256,7 +256,8 @@
 .ci-image-text__copy {
   display: grid;
   gap: var(--space-5);
-  max-width: 42rem;
+  /* Wide enough for single-line H1s like “Built for professional practice.” */
+  max-width: min(100%, 48rem);
 }
 
 .ci-image-text__body {
@@ -269,6 +270,13 @@
   color: var(--color-text-muted);
   font-size: var(--body);
   line-height: 1.65;
+}
+
+.ci-image-text__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-1);
 }
 
 .ci-image-text__media {

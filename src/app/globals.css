@@ -145,6 +145,14 @@ textarea {
   text-wrap: balance;
 }
 
+/* Keep short display lines unbroken (Global matchCopyToHeading pattern) */
+@media (min-width: 720px) {
+  .ci-h1--single-line {
+    white-space: nowrap;
+    text-wrap: nowrap;
+  }
+}
+
 /* Mid sections — Global SectionHeading default (= --h2) */
 .ci-h2 {
   margin: 0;
