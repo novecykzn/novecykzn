@@ -13,17 +13,6 @@ export default function HomePage() {
             <h1 id="home-hero-heading" className="ci-display">
               Setting a higher standard for pharmaceutical compounding.
             </h1>
-            <div className="ci-hero__body">
-              <p>
-                Precision compounding support for healthcare professionals, grounded in quality,
-                clinical responsibility, and reliable turnaround.
-              </p>
-              <p>
-                Novecy CP KZN partners with practitioners across KwaZulu-Natal to prepare
-                patient-specific formulations when standard manufactured options may not meet
-                clinical needs.
-              </p>
-            </div>
           </div>
         </div>
         <div className="ci-hero__media">

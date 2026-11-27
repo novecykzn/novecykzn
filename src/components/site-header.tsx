@@ -6,9 +6,10 @@ import { BrandWordmark } from "@/components/brand-wordmark";
 
 /** Primary nav — CTA sits outside the list (Global pattern). */
 const primaryNav = [
-  { href: "/about", label: "About" },
+  { href: "/about", label: "About us" },
   { href: "/services", label: "Services" },
   { href: "/for-providers", label: "Healthcare professionals" },
+  { href: "/contact", label: "Contact us" },
   { href: "/apply", label: "Apply for access" },
 ];
 
@@ -45,11 +46,6 @@ export function SiteHeader() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/contact" className="ci-header__link">
-                Contact
-              </Link>
-            </li>
           </ul>
           <Link href="/auth/login" className="ci-btn ci-btn--header">
             Professional access
@@ -88,7 +84,7 @@ export function SiteHeader() {
       {open ? (
         <nav className="ci-header__mobile-panel" aria-label="Mobile primary">
           <ul>
-            {[...primaryNav, { href: "/contact", label: "Contact" }].map((item) => (
+            {primaryNav.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} onClick={() => setOpen(false)}>
                   {item.label}

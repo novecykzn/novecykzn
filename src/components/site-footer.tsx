@@ -3,10 +3,10 @@ import Link from "next/link";
 import { BrandWordmark } from "@/components/brand-wordmark";
 
 const footerNav = [
-  { href: "/about", label: "About" },
+  { href: "/about", label: "About us" },
   { href: "/services", label: "Services" },
   { href: "/for-providers", label: "Healthcare professionals" },
-  { href: "/contact", label: "Contact" },
+  { href: "/contact", label: "Contact us" },
   { href: "/apply", label: "Apply for access" },
 ];
 
