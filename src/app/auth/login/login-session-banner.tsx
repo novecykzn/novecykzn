@@ -68,16 +68,16 @@ export function LoginSessionBanner({
   if (!session) return null;
 
   return (
-    <div className="mt-4 rounded-xl border border-[#bfe8f8] bg-[#f0faff] px-4 py-3 text-sm text-[#234467]">
+    <div className="mt-4 rounded-xl border border-[color:var(--color-border)] bg-novecy-white px-4 py-3 text-sm text-novecy-navy">
       <p>
         Signed in as <span className="font-semibold">{session.email ?? "your account"}</span>
-        {session.role ? <span className="text-[#6d6e71]"> ({session.role})</span> : null}
+        {session.role ? <span className="text-[color:var(--color-text-muted)]"> ({session.role})</span> : null}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-3">
         {session.role === "admin" ? (
           <Link
             href={nextPath?.startsWith("/") ? nextPath : "/admin"}
-            className="font-medium text-[#00a4e4] hover:underline"
+            className="font-medium text-novecy-blue hover:underline"
           >
             Continue to admin
           </Link>
@@ -85,26 +85,26 @@ export function LoginSessionBanner({
         {session.role === "provider" ? (
           <Link
             href={nextPath?.startsWith("/") ? nextPath : "/portal"}
-            className="font-medium text-[#00a4e4] hover:underline"
+            className="font-medium text-novecy-blue hover:underline"
           >
             Continue to portal
           </Link>
         ) : null}
         {session.role === "pending" ? (
-          <Link href="/pending" className="font-medium text-[#00a4e4] hover:underline">
+          <Link href="/pending" className="font-medium text-novecy-blue hover:underline">
             Continue to application status
           </Link>
         ) : null}
         <form action="/auth/sign-out" method="post">
           <button
             type="submit"
-            className="font-medium text-[#6d6e71] underline-offset-2 hover:text-[#234467] hover:underline"
+            className="font-medium text-[color:var(--color-text-muted)] underline-offset-2 hover:text-novecy-navy hover:underline"
           >
             Sign out
           </button>
         </form>
       </div>
-      <p className="mt-3 text-xs text-[#6d6e71]">
+      <p className="mt-3 text-xs text-[color:var(--color-text-muted)]">
         Sign out first if you want to use a different account below.
       </p>
     </div>
