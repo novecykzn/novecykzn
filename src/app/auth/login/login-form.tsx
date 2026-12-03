@@ -78,67 +78,70 @@ export function LoginForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
+    <form onSubmit={onSubmit} className="mt-[var(--space-5)] grid gap-[var(--space-5)]">
       <div>
-        <label className="block text-xs font-medium text-[#6d6e71]">Work email</label>
+        <label htmlFor="login-email" className="ci-auth__label">
+          Work email
+        </label>
         <input
+          id="login-email"
           type="email"
           required
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           disabled={disabled}
-          className="mt-1 w-full rounded-xl border border-[#d8d8d8] px-3 py-2 text-sm text-[#234467] outline-none transition focus:border-[#00a4e4] focus:ring-2 focus:ring-[#bfe8f8] disabled:opacity-50"
+          className="ci-auth__field"
         />
       </div>
       <div>
-        <div className="flex items-center justify-between gap-3">
-          <label className="block text-xs font-medium text-[#6d6e71]">Password</label>
+        <div className="ci-auth__label-row">
+          <label htmlFor="login-password" className="ci-auth__label">
+            Password
+          </label>
           <button
             type="button"
             disabled={resetLoading || disabled}
             onClick={onForgotPassword}
-            className="text-xs font-medium text-[#00a4e4] hover:underline disabled:opacity-60"
+            className="ci-auth__forgot"
           >
             {resetLoading ? "Sending…" : "Forgot password?"}
           </button>
         </div>
-        <div className="relative mt-1">
+        <div className="relative">
           <input
+            id="login-password"
             type={showPassword ? "text" : "password"}
             required
             autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             disabled={disabled}
-            className="w-full rounded-xl border border-[#d8d8d8] px-3 py-2 pr-10 text-sm text-[#234467] outline-none transition focus:border-[#00a4e4] focus:ring-2 focus:ring-[#bfe8f8] disabled:opacity-50"
+            className="ci-auth__field"
+            style={{ paddingRight: "3.25rem" }}
           />
           <button
             type="button"
             onClick={() => setShowPassword((v) => !v)}
             disabled={disabled}
             aria-label={showPassword ? "Hide password" : "Show password"}
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 text-xs font-medium text-[#6d6e71] transition hover:text-[#234467] disabled:opacity-50"
+            className="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-[length:var(--small)] font-medium text-[color:var(--color-text-muted)] hover:text-[color:var(--novecy-navy)] disabled:opacity-50"
           >
             {showPassword ? "Hide" : "Show"}
           </button>
         </div>
       </div>
       {notice ? (
-        <p className="text-sm text-[#166534]" role="status">
+        <p className="m-0 text-sm text-[color:var(--novecy-navy)]" role="status">
           {notice}
         </p>
       ) : null}
       {message ? (
-        <p className="text-sm text-red-600" role="alert">
+        <p className="m-0 text-sm text-red-700" role="alert">
           {message}
         </p>
       ) : null}
-      <button
-        type="submit"
-        disabled={loading || disabled}
-        className="w-full rounded-full bg-[#00a4e4] py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#0090c8] disabled:opacity-60"
-      >
+      <button type="submit" disabled={loading || disabled} className="ci-btn ci-btn--primary w-full disabled:opacity-60">
         {loading ? "Signing in…" : "Sign in"}
       </button>
     </form>

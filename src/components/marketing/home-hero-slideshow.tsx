@@ -4,36 +4,31 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const slides = [
-  {
-    src: "/hero-1.png",
-    alt: "Novecy hero image 1",
-  },
-  {
-    src: "/hero-2.png",
-    alt: "Novecy hero image 2",
-  },
-  {
-    src: "/hero-3.png",
-    alt: "Novecy hero image 3",
-  },
+  { src: "/hero-1-v2.png", alt: "Amber vial on compounding sealing equipment" },
+  { src: "/hero-2-v2.png", alt: "Pink solution stirring in a laboratory beaker" },
+  { src: "/hero-3.png", alt: "Novecy quality-led compounding" },
 ];
 
+/** Full-bleed media plane for `.ci-hero__media` — absolute on desktop, in-flow on ≤1024. */
 export function HomeHeroSlideshow() {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
     const id = window.setInterval(() => {
       setIndex((prev) => (prev + 1) % slides.length);
-    }, 4500);
+    }, 5200);
     return () => window.clearInterval(id);
   }, []);
 
   return (
-    <div className="relative h-[380px] w-full sm:h-[520px]">
+    <>
       {slides.map((slide, i) => (
         <div
-          key={`${slide.alt}-${i}`}
-          className={`absolute inset-0 ${
+          key={slide.src}
+          className={`absolute inset-0 transition-opacity duration-[1200ms] ease-out ${
             i === index ? "opacity-100" : "pointer-events-none opacity-0"
           }`}
           aria-hidden={i !== index}
@@ -43,25 +38,21 @@ export function HomeHeroSlideshow() {
             alt={slide.alt}
             fill
             priority={i === 0}
-            className="object-cover"
+            quality={100}
+            unoptimized={i <= 1}
+            className="object-cover object-center"
             sizes="100vw"
           />
         </div>
       ))}
-
-      <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2">
-        {slides.map((_, i) => (
-          <button
-            key={i}
-            type="button"
-            aria-label={`Show slide ${i + 1}`}
-            onClick={() => setIndex(i)}
-            className={`h-2.5 rounded-full transition-all ${
-              i === index ? "w-8 bg-white" : "w-2.5 bg-white/55 hover:bg-white/80"
-            }`}
-          />
-        ))}
-      </div>
-    </div>
+      <div
+        className="ci-hero__wash absolute inset-0 max-[1024px]:hidden"
+        style={{
+          background:
+            "linear-gradient(90deg, color-mix(in srgb, var(--white) 88%, transparent) 0%, color-mix(in srgb, var(--white) 55%, transparent) 38%, transparent 68%)",
+        }}
+        aria-hidden
+      />
+    </>
   );
 }

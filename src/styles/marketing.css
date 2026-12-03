@@ -1,0 +1,766 @@
+/* Layout patterns aligned to Novecy Global Radical Clarity */
+
+/* —— Header —— */
+.ci-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--white) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: var(--line-weight) solid var(--color-border);
+}
+
+.ci-header__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+  padding-block: 1.2rem 1rem;
+  gap: var(--space-4);
+}
+
+.ci-header__desktop {
+  display: none;
+  align-items: center;
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
+}
+
+.ci-header__list {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ci-header__link {
+  font-size: 0.9375rem;
+  text-decoration: none;
+  color: var(--novecy-navy);
+}
+
+.ci-header__link:hover {
+  text-decoration: underline;
+}
+
+.ci-header__mobile-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ci-header__mobile-panel {
+  border-top: var(--line-weight) solid var(--color-border);
+  background: var(--novecy-white);
+  padding: var(--space-4) var(--gutter);
+}
+
+.ci-header__mobile-panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ci-header__mobile-panel a {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  text-decoration: none;
+  color: var(--novecy-navy);
+  border-radius: var(--radius-sm);
+}
+
+.ci-header__mobile-panel a:hover {
+  background: var(--white);
+}
+
+@media (min-width: 900px) {
+  .ci-header__desktop {
+    display: flex;
+  }
+
+  .ci-header__mobile-tools {
+    display: none;
+  }
+
+  .ci-header__mobile-panel {
+    display: none;
+  }
+}
+
+/* —— Footer (Global structure) —— */
+.ci-footer {
+  margin-top: auto;
+  padding-block: var(--space-8);
+  padding-bottom: calc(var(--space-8) + env(safe-area-inset-bottom, 0px));
+  background: var(--novecy-white);
+  border-top: var(--line-weight) solid var(--color-border);
+}
+
+.ci-footer__inner {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.ci-footer__top {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.ci-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  line-height: 0;
+}
+
+.ci-footer__mark {
+  display: block;
+  width: 2.85rem;
+  height: 2.85rem;
+  flex-shrink: 0;
+  object-fit: contain;
+  position: relative;
+  top: -6px;
+}
+
+.ci-footer__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ci-footer__list a {
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.ci-footer__list a:hover {
+  text-decoration: underline;
+}
+
+.ci-footer__copy {
+  margin: 0;
+  font-size: var(--small);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .ci-footer__top {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .ci-footer__mark {
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+/* —— Hero (Global overlay → stack ≤1024) —— */
+.ci-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(24rem, 56vh, 36rem);
+  padding-block: 0;
+  overflow: hidden;
+}
+
+.ci-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ci-hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  min-height: inherit;
+}
+
+.ci-hero__copy {
+  max-width: 34rem;
+  padding-top: 5.25rem;
+  padding-bottom: var(--space-6);
+  display: grid;
+  gap: var(--space-5);
+}
+
+.ci-hero__body {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  max-width: var(--measure);
+  color: var(--color-text-muted);
+  font-size: var(--body);
+}
+
+.ci-hero__body p {
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .ci-hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .ci-hero__content {
+    position: static;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .ci-hero__copy {
+    padding-top: var(--space-7);
+    padding-bottom: var(--space-6);
+    max-width: 36rem;
+  }
+
+  .ci-hero__media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: clamp(14rem, 42vw, 22rem);
+  }
+
+  .ci-hero__media .ci-hero__wash {
+    display: none;
+  }
+}
+
+/* —— Image + text sections —— */
+.ci-image-text {
+  padding-block: var(--space-8) var(--space-9);
+}
+
+.ci-image-text--soft {
+  background: var(--novecy-white);
+}
+
+.ci-image-text__grid {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.ci-image-text__copy {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 42rem;
+}
+
+.ci-image-text__body {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ci-image-text__body p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--body);
+  line-height: 1.65;
+}
+
+.ci-image-text__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-1);
+}
+
+.ci-image-text__media {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.ci-image-text__media img {
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (min-width: 960px) {
+  .ci-image-text__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+
+  .ci-image-text__grid--reverse {
+    direction: rtl;
+  }
+
+  .ci-image-text__grid--reverse > * {
+    direction: ltr;
+  }
+
+  .ci-image-text__grid--reverse > *:first-child {
+    justify-self: left;
+  }
+
+  .ci-image-text__grid--reverse > *:last-child {
+    justify-self: right;
+  }
+}
+
+/* —— Editorial / intro / connect (Global EditorialSection rhythm) —— */
+.ci-editorial {
+  padding-block: var(--space-8);
+}
+
+.ci-editorial--intro {
+  padding-block: var(--space-7) var(--space-8);
+}
+
+.ci-editorial--compact {
+  padding-block: var(--space-6) var(--space-7);
+}
+
+/*
+ * Soft statement band — optically balanced (serif quote reads top-heavy
+ * with equal padding, so top is tighter than bottom).
+ */
+.ci-editorial--statement {
+  padding-block: var(--space-5) var(--space-7);
+  box-sizing: border-box;
+}
+
+.ci-editorial--soft {
+  background: var(--novecy-white);
+}
+
+.ci-editorial--navy {
+  background: var(--novecy-navy);
+  color: var(--novecy-white);
+}
+
+.ci-editorial--navy .ci-h1,
+.ci-editorial--navy .ci-h2,
+.ci-editorial--navy .ci-display {
+  color: var(--white);
+}
+
+.ci-editorial__inner {
+  /* Centered mid measure — wider than 72rem, not full-bleed (Global) */
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+.ci-editorial__inner--center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/*
+ * Global headingStack: width: fit-content so headlines don't inflate to a
+ * fixed 52rem column (that made KZN read oversized vs Global).
+ */
+.ci-editorial__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  text-align: center;
+  gap: 0;
+}
+
+.ci-editorial__inner--center .ci-editorial__stack .ci-h1,
+.ci-editorial__inner--center .ci-editorial__stack .ci-h2,
+.ci-editorial__inner--center .ci-editorial__stack .ci-display {
+  margin-bottom: var(--space-5);
+  max-width: min(100%, 40rem);
+}
+
+/* Allow forced single-line headlines to use their natural width */
+.ci-editorial__inner--center .ci-editorial__stack .ci-h1--single-line {
+  max-width: none;
+}
+
+.ci-editorial__copy {
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: var(--measure-wide);
+  margin-inline: auto;
+}
+
+.ci-editorial__copy p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--body);
+  line-height: 1.65;
+}
+
+.ci-editorial--navy .ci-editorial__copy p {
+  color: color-mix(in srgb, var(--white) 82%, var(--novecy-grey));
+}
+
+.ci-editorial__actions {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+  width: 100%;
+}
+
+/*
+ * Soft-band pull quote — Global Radical Clarity scale.
+ * Use --h2 (not --display/--h1) so it reads as editorial copy, not a zoomed hero line.
+ * Cap to measure-wide so the line wraps cleanly inside the soft band.
+ */
+.ci-editorial__stack--statement {
+  width: 100%;
+  max-width: var(--measure-wide);
+  align-items: center;
+}
+
+.ci-statement {
+  margin: 0;
+  width: 100%;
+  max-width: var(--measure-wide);
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--h2);
+  line-height: 1.35;
+  letter-spacing: var(--tracking-heading);
+  color: var(--novecy-navy);
+  text-wrap: balance;
+}
+
+/* —— Auth / login shell —— */
+.ci-auth {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-7) var(--gutter);
+  background: var(--novecy-white);
+}
+
+.ci-auth__shell {
+  width: 100%;
+  max-width: 26rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ci-auth__mark {
+  margin-bottom: var(--space-6);
+}
+
+.ci-auth__card {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-6);
+  background: var(--white);
+  border: var(--line-weight) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+@media (min-width: 480px) {
+  .ci-auth__card {
+    padding: var(--space-7);
+  }
+}
+
+.ci-auth__card .ci-eyebrow {
+  text-align: left;
+}
+
+.ci-auth__card .ci-h2 {
+  text-align: left;
+  margin-bottom: var(--space-2);
+}
+
+.ci-auth__lede {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--body);
+  line-height: 1.65;
+}
+
+.ci-auth__footer {
+  margin-top: var(--space-6);
+  text-align: center;
+  font-size: var(--small);
+  color: var(--color-text-muted);
+}
+
+.ci-auth__footer a {
+  color: var(--novecy-navy);
+  text-underline-offset: 0.18em;
+}
+
+.ci-auth__label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: 0;
+}
+
+.ci-auth__label {
+  margin: 0;
+  font-size: var(--eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--novecy-blue);
+}
+
+.ci-auth__forgot {
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--small);
+  font-weight: 500;
+  color: var(--novecy-navy);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.ci-auth__forgot:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.ci-auth__field {
+  margin-top: var(--space-2);
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: var(--radius-sm);
+  border: var(--line-weight) solid var(--color-border);
+  padding: 0.7rem 0.85rem;
+  font-size: 0.9375rem;
+  color: var(--novecy-navy);
+  background: var(--white);
+  outline: none;
+}
+
+.ci-auth__field:focus {
+  border-color: var(--novecy-blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--novecy-blue) 22%, transparent);
+}
+
+/*
+ * Full-bleed story band.
+ * Source photos are ~16:9; the old 21/9 + max-height 28rem crop made rooms look
+ * heavily zoomed. Use 16/9 with a taller cap so more of the frame shows while
+ * staying a landscape band (Global still uses 21/9 — KZN needs less crop).
+ */
+.ci-story-band {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: clamp(14rem, 40vw, 32rem);
+  max-height: 40rem;
+  overflow: hidden;
+  background: var(--novecy-white);
+}
+
+.ci-story-band img {
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* —— Soft panel grids (PurposePromise-style) —— */
+.ci-panels {
+  padding-block: var(--space-7) var(--space-8);
+  background: var(--white);
+}
+
+.ci-panels--soft {
+  background: var(--novecy-white);
+}
+
+.ci-panels__header {
+  max-width: var(--measure-wide);
+  margin-inline: auto;
+  margin-bottom: var(--space-6);
+  text-align: center;
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+}
+
+.ci-panels__header .ci-h1,
+.ci-panels__header .ci-h2 {
+  max-width: 100%;
+}
+
+.ci-panels__grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ci-panel-card {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  align-content: center;
+  min-height: clamp(12rem, 22vw, 18rem);
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--radius-md);
+  text-align: center;
+  background: var(--novecy-white);
+  color: var(--novecy-navy);
+}
+
+/* Soft section → white cards (Global soft + white). Default section → grey cards. */
+.ci-panels--soft .ci-panel-card {
+  background: var(--white);
+}
+
+/* Compact grey boxes (dosage forms) — smaller pad/height/type */
+.ci-panels--compact .ci-panel-card {
+  gap: var(--space-2);
+  min-height: clamp(8.5rem, 14vw, 11.5rem);
+  padding: clamp(1.1rem, 2vw, 1.5rem) clamp(1rem, 1.8vw, 1.35rem);
+}
+
+.ci-panels--compact .ci-panel-card .ci-h3 {
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
+  line-height: 1.25;
+}
+
+.ci-panels--compact .ci-panel-card__meta {
+  font-size: var(--eyebrow);
+  letter-spacing: 0.12em;
+}
+
+/* Soft intro band embeds grey cards on soft bg → keep grey fill (invert of soft panels) */
+.ci-editorial--soft .ci-panel-card {
+  background: var(--white);
+  min-height: clamp(10rem, 18vw, 14rem);
+  padding: clamp(1.35rem, 2.5vw, 2rem) clamp(1.25rem, 2.2vw, 1.75rem);
+  gap: var(--space-3);
+}
+
+.ci-panel-card__meta {
+  margin: 0;
+  font-size: var(--eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--novecy-blue);
+}
+
+.ci-panel-card__body {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--color-text-muted);
+  font-size: var(--body);
+  line-height: 1.7;
+}
+
+.ci-panel-card p:last-child {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+/*
+ * Global Our Values / Principles (layout=five):
+ * 2-col, locked box width (~30px L/R inset), last card centered alone.
+ */
+.ci-panels__grid--five {
+  column-gap: 0;
+  row-gap: var(--space-4);
+}
+
+.ci-panels__grid--five .ci-panel-card {
+  width: calc(100% - 60px);
+  justify-self: center;
+  gap: var(--space-2);
+  min-height: 0;
+  padding: clamp(1rem, 1.8vw, 1.35rem) clamp(1rem, 2vw, 1.5rem);
+}
+
+.ci-panels__grid--five .ci-h3 {
+  font-size: var(--h3);
+}
+
+@media (min-width: 768px) {
+  .ci-panels__grid--2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  .ci-panels__grid--five {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ci-panels__grid--five .ci-panel-card:nth-child(1),
+  .ci-panels__grid--five .ci-panel-card:nth-child(3) {
+    transform: translateX(calc((60px - var(--space-4)) / 2));
+  }
+
+  .ci-panels__grid--five .ci-panel-card:nth-child(2),
+  .ci-panels__grid--five .ci-panel-card:nth-child(4) {
+    transform: translateX(calc((var(--space-4) - 60px) / 2));
+  }
+
+  .ci-panels__grid--five > .ci-panel-card:nth-child(5) {
+    grid-column: 1 / -1;
+    width: calc(50% - 60px);
+    max-width: calc(50% - 60px);
+    justify-self: center;
+    transform: none;
+  }
+}
+
+@media (min-width: 960px) {
+  .ci-panels__grid--3 {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+/* —— Contact detail strip —— */
+.ci-detail-grid {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-8);
+}
+
+.ci-detail-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--novecy-white);
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 860px) {
+  .ci-detail-grid--2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Eyebrow default (non-accent) matches Global muted */
+.ci-eyebrow--muted {
+  color: color-mix(in srgb, var(--novecy-navy) 65%, var(--novecy-grey));
+}
