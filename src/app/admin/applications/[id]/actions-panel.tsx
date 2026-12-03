@@ -90,11 +90,11 @@ export function ApplicationActions({
   }
 
   return (
-    <div className="mt-8 rounded-2xl border border-[#e0dedf] bg-white p-4 shadow-sm sm:mt-10 sm:p-6">
-      <h2 className="text-sm font-semibold uppercase tracking-wide text-[#0077aa]">Decision</h2>
-      <p className="mt-2 text-xs text-[#6d6e71]">
+    <div className="mt-8 rounded-2xl border border-[color:var(--color-border)] bg-white p-4 shadow-sm sm:mt-10 sm:p-6">
+      <h2 className="text-sm font-semibold uppercase tracking-wide text-novecy-blue">Decision</h2>
+      <p className="mt-2 text-xs text-[color:var(--color-text-muted)]">
         Current status:{" "}
-        <span className="rounded-full bg-[#e6f7fd] px-2 py-0.5 font-semibold text-[#0077aa]">
+        <span className="app-chip font-semibold">
           {currentStatus}
         </span>
       </p>
@@ -107,8 +107,8 @@ export function ApplicationActions({
             onChange={(e) => setAllowOnAccount(e.target.checked)}
             className="mt-1"
           />
-          <span className="text-[#5c6b7a]">
-            Allow <strong className="text-[#234467]">on-account</strong> ordering when approving
+          <span className="text-[color:var(--color-text-muted)]">
+            Allow <strong className="text-novecy-navy">on-account</strong> ordering when approving
             (for trusted practices with existing credit terms).
           </span>
         </label>
@@ -119,7 +119,7 @@ export function ApplicationActions({
           type="button"
           disabled={busy || currentStatus === "approved"}
           onClick={onApprove}
-          className="w-full rounded-full bg-[#00a4e4] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0090c8] disabled:opacity-50 sm:w-auto"
+          className="app-btn w-full disabled:opacity-50 sm:w-auto"
         >
           Approve &amp; invite
         </button>
@@ -127,7 +127,7 @@ export function ApplicationActions({
           type="button"
           disabled={busy}
           onClick={() => onStatus("needs_more_info")}
-          className="w-full rounded-full border border-[#d8d8d8] bg-white px-4 py-2.5 text-sm font-medium text-[#234467] transition-colors hover:border-[#00a4e4] hover:text-[#00a4e4] sm:w-auto"
+          className="w-full rounded-full border border-[color:var(--color-border)] bg-white px-4 py-2.5 text-sm font-medium text-novecy-navy transition-colors hover:border-novecy-navy hover:text-novecy-blue sm:w-auto"
         >
           Needs more info
         </button>
@@ -135,16 +135,16 @@ export function ApplicationActions({
           type="button"
           disabled={busy}
           onClick={() => onStatus("pending")}
-          className="w-full rounded-full border border-[#d8d8d8] bg-white px-4 py-2.5 text-sm font-medium text-[#234467] transition-colors hover:border-[#00a4e4] hover:text-[#00a4e4] sm:w-auto"
+          className="w-full rounded-full border border-[color:var(--color-border)] bg-white px-4 py-2.5 text-sm font-medium text-novecy-navy transition-colors hover:border-novecy-navy hover:text-novecy-blue sm:w-auto"
         >
           Mark pending
         </button>
       </div>
 
       {currentStatus === "approved" && applicantUserId ? (
-        <div className="mt-6 rounded-xl border border-[#dce9c9] bg-[#fbfdf6] p-4">
-          <p className="text-sm font-semibold text-[#335d1f]">On-account payment</p>
-          <p className="mt-1 text-xs text-[#6d6e71]">
+        <div className="mt-6 rounded-xl border border-[color:var(--color-border)] bg-novecy-white p-4">
+          <p className="text-sm font-semibold text-[color:var(--color-text-muted)]">On-account payment</p>
+          <p className="mt-1 text-xs text-[color:var(--color-text-muted)]">
             Currently:{" "}
             <strong>{onAccountApproved ? "Enabled" : "Disabled"}</strong> for this professional.
           </p>
@@ -153,7 +153,7 @@ export function ApplicationActions({
               type="button"
               disabled={busy || onAccountApproved}
               onClick={() => onToggleOnAccount(true)}
-              className="rounded-full bg-[#5f8f37] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
+              className="app-btn !min-h-8 !px-3 !text-xs disabled:opacity-50"
             >
               Enable on-account
             </button>
@@ -161,7 +161,7 @@ export function ApplicationActions({
               type="button"
               disabled={busy || !onAccountApproved}
               onClick={() => onToggleOnAccount(false)}
-              className="rounded-full border border-[#d8d8d8] bg-white px-3 py-1.5 text-xs font-medium text-[#234467] disabled:opacity-50"
+              className="rounded-full border border-[color:var(--color-border)] bg-white px-3 py-1.5 text-xs font-medium text-novecy-navy disabled:opacity-50"
             >
               Disable on-account
             </button>
@@ -170,11 +170,11 @@ export function ApplicationActions({
       ) : null}
 
       <div className="mt-6">
-        <label className="text-xs font-medium text-[#6d6e71]">Rejection reason (optional)</label>
+        <label className="text-xs font-medium text-[color:var(--color-text-muted)]">Rejection reason (optional)</label>
         <textarea
           value={rejectReason}
           onChange={(e) => setRejectReason(e.target.value)}
-          className="mt-1 w-full rounded-xl border border-[#d8d8d8] px-3 py-2 text-sm outline-none transition focus:border-[#00a4e4] focus:ring-2 focus:ring-[#bfe8f8]"
+          className="mt-1 w-full rounded-xl border border-[color:var(--color-border)] px-3 py-2 text-sm outline-none transition focus:border-novecy-navy focus:ring-2 focus:ring-[color-mix(in_srgb,var(--novecy-blue)_20%,transparent)]"
           rows={2}
         />
         <button
@@ -187,12 +187,12 @@ export function ApplicationActions({
         </button>
       </div>
 
-      <div className="mt-8 border-t border-[#e0dedf] pt-6">
-        <label className="text-xs font-medium text-[#6d6e71]">Internal notes</label>
+      <div className="mt-8 border-t border-[color:var(--color-border)] pt-6">
+        <label className="text-xs font-medium text-[color:var(--color-text-muted)]">Internal notes</label>
         <textarea
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          className="mt-1 w-full rounded-xl border border-[#d8d8d8] px-3 py-2 text-sm outline-none transition focus:border-[#00a4e4] focus:ring-2 focus:ring-[#bfe8f8]"
+          className="mt-1 w-full rounded-xl border border-[color:var(--color-border)] px-3 py-2 text-sm outline-none transition focus:border-novecy-navy focus:ring-2 focus:ring-[color-mix(in_srgb,var(--novecy-blue)_20%,transparent)]"
           rows={3}
           placeholder="Visible to staff only…"
         />
@@ -200,13 +200,13 @@ export function ApplicationActions({
           type="button"
           disabled={busy}
           onClick={onSaveNotes}
-          className="mt-2 w-full rounded-full bg-[#234467] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1b3654] sm:w-auto"
+          className="app-btn mt-2 w-full sm:w-auto"
         >
           Save notes
         </button>
       </div>
 
-      {msg ? <p className="mt-4 text-sm text-[#166534]">{msg}</p> : null}
+      {msg ? <p className="mt-4 text-sm text-novecy-blue">{msg}</p> : null}
     </div>
   );
 }

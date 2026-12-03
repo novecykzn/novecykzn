@@ -52,8 +52,8 @@ export default async function AdminOrdersPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold tracking-tight text-[#234467] sm:text-3xl">Orders tracking</h1>
-      <p className="mt-2 text-sm text-[#6d6e71]">
+      <h1 className="app-title">Orders tracking</h1>
+      <p className="app-lede">
         All submitted orders appear here automatically — including EFT orders awaiting proof of
         payment. Open an order to update EFT status, then pack once paid.
       </p>
@@ -87,42 +87,42 @@ export default async function AdminOrdersPage() {
             <article
               key={orderId}
               className={`rounded-2xl border bg-white p-4 shadow-sm ${
-                needsAttention ? "border-[#f5e6c8] ring-1 ring-[#fde68a]" : "border-[#e0dedf]"
+                needsAttention ? "border-[#f5e6c8] ring-1 ring-[#fde68a]" : "border-[color:var(--color-border)]"
               }`}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="font-semibold text-[#234467]">
+                  <p className="font-semibold text-novecy-navy">
                     {profile?.company_name ?? profile?.full_name ?? "Unknown professional"}
                   </p>
-                  <p className="mt-0.5 truncate text-sm text-[#6d6e71]">
+                  <p className="mt-0.5 truncate text-sm text-[color:var(--color-text-muted)]">
                     {profile?.email ?? "No email on profile"}
                   </p>
-                  <p className="mt-1 font-mono text-xs text-[#8c8d91]">{orderId.slice(0, 8)}…</p>
+                  <p className="mt-1 font-mono text-xs text-novecy-grey">{orderId.slice(0, 8)}…</p>
                 </div>
-                <p className="shrink-0 text-sm font-semibold text-[#234467]">
+                <p className="shrink-0 text-sm font-semibold text-novecy-navy">
                   {formatZar(o.total_cents ?? 0)}
                 </p>
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
-                <span className="rounded-full bg-[#e6f7fd] px-2.5 py-1 text-xs font-medium capitalize text-[#0077aa]">
+                <span className="app-chip capitalize">
                   {o.status}
                 </span>
-                <span className="rounded-full bg-[#f2f4f5] px-2.5 py-1 text-xs font-medium text-[#5c6b7a]">
+                <span className="rounded-full bg-[color-mix(in_srgb,var(--novecy-grey)_16%,white)] px-2.5 py-1 text-xs font-medium text-[color:var(--color-text-muted)]">
                   {formatPaymentStatus(o.payment_status as string)}
                 </span>
                 {o.payment_method ? (
-                  <span className="rounded-full bg-[#f0fdf4] px-2.5 py-1 text-xs font-medium text-[#166534]">
+                  <span className="app-chip">
                     {formatPaymentMethod(o.payment_method as string)}
                   </span>
                 ) : null}
               </div>
-              <p className="mt-3 text-xs text-[#8c8d91]">
+              <p className="mt-3 text-xs text-novecy-grey">
                 {o.created_at ? new Date(o.created_at).toLocaleString() : "—"}
               </p>
               <Link
                 href={`/admin/orders/${orderId}`}
-                className="mt-3 inline-flex w-full items-center justify-center rounded-full bg-[#00a4e4] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0090c8]"
+                className="mt-3 inline-flex w-full items-center justify-center app-btn"
               >
                 View order
               </Link>
@@ -131,9 +131,9 @@ export default async function AdminOrdersPage() {
         })}
       </div>
 
-      <div className="mt-6 hidden overflow-x-auto rounded-2xl border border-[#e0dedf] bg-white shadow-sm md:block md:mt-8">
+      <div className="mt-6 hidden overflow-x-auto rounded-2xl border border-[color:var(--color-border)] bg-white shadow-sm md:block md:mt-8">
         <table className="min-w-full text-left text-sm">
-          <thead className="border-b border-[#e0dedf] bg-[#f7f9fb] text-xs font-semibold uppercase tracking-wide text-[#6d6e71]">
+          <thead className="border-b border-[color:var(--color-border)] bg-novecy-white text-xs font-semibold uppercase tracking-wide text-[color:var(--color-text-muted)]">
             <tr>
               <th className="px-4 py-3">Customer</th>
               <th className="px-4 py-3">Reference</th>
@@ -155,45 +155,45 @@ export default async function AdminOrdersPage() {
               return (
                 <tr
                   key={orderId}
-                  className={`border-b border-[#eef0f1] last:border-0 hover:bg-[#f7f9fb] ${
+                  className={`border-b border-[color:var(--color-border)] last:border-0 hover:bg-novecy-white ${
                     needsAttention ? "bg-[#fffbeb] hover:bg-[#fef6e0]" : ""
                   }`}
                 >
                   <td className="px-4 py-3">
                     <Link
                       href={`/admin/orders/${orderId}`}
-                      className="font-medium text-[#234467] hover:text-[#00a4e4]"
+                      className="font-medium text-novecy-navy hover:text-novecy-blue"
                     >
                       {profile?.company_name ?? profile?.full_name ?? "Unknown professional"}
                     </Link>
-                    <p className="text-xs text-[#6d6e71]">{profile?.email ?? "No email on profile"}</p>
+                    <p className="text-xs text-[color:var(--color-text-muted)]">{profile?.email ?? "No email on profile"}</p>
                   </td>
-                  <td className="px-4 py-3 font-mono text-xs text-[#234467]">{orderId.slice(0, 8)}…</td>
+                  <td className="px-4 py-3 font-mono text-xs text-novecy-navy">{orderId.slice(0, 8)}…</td>
                   <td className="px-4 py-3">
-                    <span className="rounded-full bg-[#e6f7fd] px-2.5 py-1 text-xs font-medium capitalize text-[#0077aa]">
+                    <span className="app-chip capitalize">
                       {o.status}
                     </span>
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex flex-col gap-1">
-                      <span className="rounded-full bg-[#f2f4f5] px-2.5 py-1 text-xs font-medium text-[#5c6b7a]">
+                      <span className="rounded-full bg-[color-mix(in_srgb,var(--novecy-grey)_16%,white)] px-2.5 py-1 text-xs font-medium text-[color:var(--color-text-muted)]">
                         {formatPaymentStatus(o.payment_status as string)}
                       </span>
                       {o.payment_method ? (
-                        <span className="text-xs text-[#6d6e71]">
+                        <span className="text-xs text-[color:var(--color-text-muted)]">
                           {formatPaymentMethod(o.payment_method as string)}
                         </span>
                       ) : null}
                     </div>
                   </td>
-                  <td className="px-4 py-3 font-medium text-[#234467]">{formatZar(o.total_cents ?? 0)}</td>
-                  <td className="px-4 py-3 text-[#8c8d91]">
+                  <td className="px-4 py-3 font-medium text-novecy-navy">{formatZar(o.total_cents ?? 0)}</td>
+                  <td className="px-4 py-3 text-novecy-grey">
                     {o.created_at ? new Date(o.created_at).toLocaleString() : "—"}
                   </td>
                   <td className="px-4 py-3">
                     <Link
                       href={`/admin/orders/${orderId}`}
-                      className="font-medium text-[#00a4e4] hover:underline"
+                      className="app-link"
                     >
                       View
                     </Link>
@@ -204,7 +204,7 @@ export default async function AdminOrdersPage() {
           </tbody>
         </table>
         {sortedOrders.length === 0 && (
-          <p className="px-4 py-8 text-center text-sm text-[#8c8d91]">
+          <p className="px-4 py-8 text-center text-sm text-novecy-grey">
             No submitted orders yet.
             {draftOrders.length > 0 ? (
               <span className="mt-2 block text-amber-800">
@@ -217,7 +217,7 @@ export default async function AdminOrdersPage() {
       </div>
 
       {sortedOrders.length === 0 ? (
-        <div className="mt-6 rounded-2xl border border-[#e0dedf] bg-white p-8 text-center text-sm text-[#8c8d91] shadow-sm md:hidden">
+        <div className="mt-6 rounded-2xl border border-[color:var(--color-border)] bg-white p-8 text-center text-sm text-novecy-grey shadow-sm md:hidden">
           No submitted orders yet.
           {draftOrders.length > 0 ? (
             <span className="mt-2 block text-amber-800">
