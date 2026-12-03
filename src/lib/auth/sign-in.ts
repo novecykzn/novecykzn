@@ -2,6 +2,20 @@ import { createClient } from "@/lib/supabase/server";
 import { getPostLoginDestination } from "@/lib/auth/destination";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
+const SUPABASE_UNREACHABLE =
+  "Cannot reach Supabase Auth. Check that NEXT_PUBLIC_SUPABASE_URL points to a live project in Vercel, then redeploy.";
+
+function isUnreachableAuthError(message: string) {
+  return /fetch failed|Failed to fetch|ENOTFOUND|getaddrinfo|ECONNREFUSED|ECONNRESET|UND_ERR|network/i.test(
+    message,
+  );
+}
+
+function mapAuthErrorMessage(message: string) {
+  if (isUnreachableAuthError(message)) return SUPABASE_UNREACHABLE;
+  return message;
+}
+
 export async function signInWithEmailCredentials(
   email: string,
   password: string,
@@ -21,19 +35,13 @@ export async function signInWithEmailCredentials(
     });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Sign-in failed.";
-    if (/fetch failed|ENOTFOUND|getaddrinfo|ECONNREFUSED/i.test(msg)) {
-      return {
-        error:
-          "Cannot reach Supabase. Check NEXT_PUBLIC_SUPABASE_URL and redeploy.",
-      };
-    }
-    return { error: msg };
+    return { error: mapAuthErrorMessage(msg) };
   }
 
   const { data, error } = authResult;
 
   if (error) {
-    return { error: error.message };
+    return { error: mapAuthErrorMessage(error.message) };
   }
 
   const destination = await getPostLoginDestination(data.user.id, nextPath);
@@ -48,7 +56,7 @@ export async function requestPasswordResetEmail(
   }
 
   const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "") || "https://novecykzn.com";
+    process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "") || "https://www.novecykzn.com";
 
   const supabase = await createClient();
 
@@ -56,10 +64,10 @@ export async function requestPasswordResetEmail(
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
       redirectTo: `${siteUrl}/auth/callback`,
     });
-    if (error) return { error: error.message };
+    if (error) return { error: mapAuthErrorMessage(error.message) };
     return { ok: true };
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Could not send reset email.";
-    return { error: msg };
+    return { error: mapAuthErrorMessage(msg) };
   }
 }
