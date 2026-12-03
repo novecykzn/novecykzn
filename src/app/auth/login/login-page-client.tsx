@@ -20,7 +20,7 @@ export function LoginPageClient({
   return (
     <>
       {signedOut ? (
-        <p className="mt-4 rounded-xl border border-[#dce9c9] bg-[#f7fbe9] px-3 py-2 text-sm text-[#234467]">
+        <p className="mt-4 rounded-xl border border-[color:var(--color-border)] bg-novecy-white px-3 py-2 text-sm text-novecy-navy">
           You have been signed out. Sign in again to continue.
         </p>
       ) : null}
@@ -40,7 +40,7 @@ export function LoginPageClient({
       <div className="mt-8">
         <LoginForm nextPath={nextPath} disabled={!supabaseReady || signedIn} />
         {signedIn ? (
-          <p className="mt-3 text-center text-xs text-[#6d6e71]">
+          <p className="mt-3 text-center text-xs text-[color:var(--color-text-muted)]">
             Sign out above to sign in with another account.
           </p>
         ) : null}

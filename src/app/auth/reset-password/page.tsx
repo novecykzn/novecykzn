@@ -49,12 +49,12 @@ export default function ResetPasswordPage() {
           <BrandWordmark showTagline={false} />
         </div>
         <div className="rounded-2xl border border-[#e0dedf] bg-white p-6 shadow-sm sm:p-8">
-          <h1 className="text-2xl font-semibold text-[#234467]">Set a new password</h1>
-          <p className="mt-2 text-sm text-[#6d6e71]">
+          <h1 className="text-2xl font-semibold text-novecy-navy">Set a new password</h1>
+          <p className="mt-2 text-sm text-[color:var(--color-text-muted)]">
             Choose a new password for your account, then sign in again.
           </p>
           <form onSubmit={onSubmit} className="mt-8 space-y-4">
-            <label className="block text-xs font-medium text-[#6d6e71]">
+            <label className="block text-xs font-medium text-[color:var(--color-text-muted)]">
               New password
               <input
                 type="password"
@@ -62,10 +62,10 @@ export default function ResetPasswordPage() {
                 minLength={8}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#d8d8d8] px-3 py-2 text-sm outline-none focus:border-[#00a4e4] focus:ring-2 focus:ring-[#bfe8f8]"
+                className="mt-1 w-full rounded-xl border border-[color:var(--color-border)] px-3 py-2 text-sm outline-none focus:border-novecy-blue focus:ring-2 focus:ring-[color-mix(in_srgb,var(--novecy-blue)_20%,transparent)]"
               />
             </label>
-            <label className="block text-xs font-medium text-[#6d6e71]">
+            <label className="block text-xs font-medium text-[color:var(--color-text-muted)]">
               Confirm password
               <input
                 type="password"
@@ -73,7 +73,7 @@ export default function ResetPasswordPage() {
                 minLength={8}
                 value={confirm}
                 onChange={(e) => setConfirm(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#d8d8d8] px-3 py-2 text-sm outline-none focus:border-[#00a4e4] focus:ring-2 focus:ring-[#bfe8f8]"
+                className="mt-1 w-full rounded-xl border border-[color:var(--color-border)] px-3 py-2 text-sm outline-none focus:border-novecy-blue focus:ring-2 focus:ring-[color-mix(in_srgb,var(--novecy-blue)_20%,transparent)]"
               />
             </label>
             {message ? (
@@ -84,13 +84,13 @@ export default function ResetPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-full bg-[#00a4e4] py-2.5 text-sm font-semibold text-white hover:bg-[#0090c8] disabled:opacity-60"
+              className="app-btn w-full disabled:opacity-60"
             >
               {loading ? "Saving…" : "Update password"}
             </button>
           </form>
-          <p className="mt-6 text-center text-sm text-[#6d6e71]">
-            <Link href="/auth/login" className="font-medium text-[#00a4e4] hover:underline">
+          <p className="mt-6 text-center text-sm text-[color:var(--color-text-muted)]">
+            <Link href="/auth/login" className="font-medium text-novecy-blue hover:underline">
               Back to login
             </Link>
           </p>

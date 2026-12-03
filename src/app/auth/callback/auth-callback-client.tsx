@@ -86,7 +86,7 @@ export function AuthCallbackClient() {
 
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-md flex-col justify-center px-4 py-16 text-center">
-      <p className="text-sm text-[#6d6e71]">{message}</p>
+      <p className="text-sm text-[color:var(--color-text-muted)]">{message}</p>
     </div>
   );
 }
