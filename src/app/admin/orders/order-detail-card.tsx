@@ -70,32 +70,32 @@ export function OrderDetailCard({
       className={`rounded-2xl border bg-white p-4 shadow-sm sm:p-5 ${
         isEft && (order.payment_status === "awaiting_eft" || order.payment_status === "pop_received")
           ? "border-[#f5e6c8] ring-1 ring-[#fde68a]"
-          : "border-[#e0dedf]"
+          : "border-[color:var(--color-border)]"
       }`}
     >
-      <div className="flex flex-col gap-4 border-b border-[#eef0f1] pb-4 sm:flex-row sm:items-start sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-[color:var(--color-border)] pb-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
-          <p className="break-all font-mono text-xs text-[#8c8d91]">Order {orderId}</p>
-          <h2 className="mt-1 text-lg font-semibold text-[#234467]">
+          <p className="break-all font-mono text-xs text-novecy-grey">Order {orderId}</p>
+          <h2 className="mt-1 text-lg font-semibold text-novecy-navy">
             {profile?.company_name ?? profile?.full_name ?? "Unknown professional"}
           </h2>
-          <p className="text-sm text-[#6d6e71]">{profile?.email ?? "No email on profile"}</p>
-          {profile?.phone ? <p className="text-sm text-[#6d6e71]">Phone: {profile.phone}</p> : null}
+          <p className="text-sm text-[color:var(--color-text-muted)]">{profile?.email ?? "No email on profile"}</p>
+          {profile?.phone ? <p className="text-sm text-[color:var(--color-text-muted)]">Phone: {profile.phone}</p> : null}
         </div>
         <div className="space-y-2 sm:text-right">
-          <p className="text-xs text-[#8c8d91]">
+          <p className="text-xs text-novecy-grey">
             {order.created_at ? new Date(order.created_at).toLocaleString() : "—"}
           </p>
-          <p className="text-xl font-semibold text-[#234467]">{formatZar(order.total_cents ?? 0)}</p>
+          <p className="text-xl font-semibold text-novecy-navy">{formatZar(order.total_cents ?? 0)}</p>
           <div className="flex flex-wrap gap-2 sm:justify-end">
-            <span className="rounded-full bg-[#e6f7fd] px-2.5 py-1 text-xs font-medium capitalize text-[#0077aa]">
+            <span className="app-chip capitalize">
               {order.status}
             </span>
-            <span className="rounded-full bg-[#f2f4f5] px-2.5 py-1 text-xs font-medium text-[#5c6b7a]">
+            <span className="rounded-full bg-[color-mix(in_srgb,var(--novecy-grey)_16%,white)] px-2.5 py-1 text-xs font-medium text-[color:var(--color-text-muted)]">
               {formatPaymentStatus(order.payment_status)}
             </span>
             {order.payment_method ? (
-              <span className="rounded-full bg-[#f0fdf4] px-2.5 py-1 text-xs font-medium text-[#166534]">
+              <span className="app-chip">
                 {formatPaymentMethod(order.payment_method)}
               </span>
             ) : null}
@@ -103,18 +103,18 @@ export function OrderDetailCard({
         </div>
       </div>
 
-      <div className="mt-4 rounded-xl border border-[#dce9f5] bg-[#f0f9fd] p-4">
+      <div className="mt-4 rounded-xl border border-[color:var(--color-border)] bg-novecy-white p-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-[#0077aa]">
+            <h3 className="text-sm font-semibold uppercase tracking-wide text-novecy-blue">
               Signed order script
             </h3>
-            <p className="mt-1 text-xs text-[#6d6e71]">
+            <p className="mt-1 text-xs text-[color:var(--color-text-muted)]">
               Official signed PDF uploaded by the professional before checkout.
             </p>
           </div>
           {hasSignedScript ? (
-            <span className="rounded-full bg-[#dcfce7] px-3 py-1 text-xs font-semibold text-[#166534]">
+            <span className="rounded-full bg-[#dcfce7] px-3 py-1 text-xs font-semibold text-novecy-blue">
               On file
             </span>
           ) : (
@@ -129,13 +129,13 @@ export function OrderDetailCard({
               href={scriptHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-full items-center justify-center rounded-full bg-[#00a4e4] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0090c8] sm:w-auto"
+              className="app-btn w-full sm:w-auto"
             >
               View signed script PDF
             </a>
-            <div className="text-sm text-[#234467]">
+            <div className="text-sm text-novecy-navy">
               <p className="font-medium">{order.signed_script_file_name ?? "signed-script.pdf"}</p>
-              <p className="text-xs text-[#6d6e71]">
+              <p className="text-xs text-[color:var(--color-text-muted)]">
                 Uploaded {new Date(order.signed_script_uploaded_at as string).toLocaleString("en-ZA")}
               </p>
             </div>
@@ -158,30 +158,30 @@ export function OrderDetailCard({
 
       <div className="mt-4 grid gap-5 lg:grid-cols-3">
         <div className="lg:col-span-2">
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-[#0077aa]">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-novecy-blue">
             Order items
           </h3>
-          <ul className="mt-2 divide-y divide-[#eef0f1] rounded-xl border border-[#eef0f1]">
+          <ul className="mt-2 divide-y divide-[#eef0f1] rounded-xl border border-[color:var(--color-border)]">
             {items.map((item) => (
               <li key={item.id} className="flex items-center justify-between px-3 py-2 text-sm">
                 <div>
-                  <p className="font-medium text-[#234467]">{item.product_name_snapshot}</p>
-                  <p className="text-xs text-[#8c8d91]">Qty: {item.quantity}</p>
+                  <p className="font-medium text-novecy-navy">{item.product_name_snapshot}</p>
+                  <p className="text-xs text-novecy-grey">Qty: {item.quantity}</p>
                 </div>
-                <p className="font-medium text-[#234467]">{formatZar(item.total_price_cents ?? 0)}</p>
+                <p className="font-medium text-novecy-navy">{formatZar(item.total_price_cents ?? 0)}</p>
               </li>
             ))}
             {items.length === 0 ? (
-              <li className="px-3 py-3 text-sm text-[#8c8d91]">No line items found for this order.</li>
+              <li className="px-3 py-3 text-sm text-novecy-grey">No line items found for this order.</li>
             ) : null}
           </ul>
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-[#0077aa]">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-novecy-blue">
             Delivery details
           </h3>
-          <div className="mt-2 rounded-xl border border-[#eef0f1] bg-[#f9fbfc] p-3 text-sm text-[#4a4a4a]">
+          <div className="mt-2 rounded-xl border border-[color:var(--color-border)] bg-novecy-white p-3 text-sm text-[color:var(--color-text-muted)]">
             {shipping ? (
               <>
                 <p>{shipping.address}</p>
@@ -193,63 +193,63 @@ export function OrderDetailCard({
               <p>Shipping address not found from approved application.</p>
             )}
             {order.payment_provider ? (
-              <p className="mt-2 text-xs text-[#6d6e71]">Payment provider: {order.payment_provider}</p>
+              <p className="mt-2 text-xs text-[color:var(--color-text-muted)]">Payment provider: {order.payment_provider}</p>
             ) : null}
             {order.payment_reference ? (
-              <p className="text-xs text-[#6d6e71]">Payment ref: {order.payment_reference}</p>
+              <p className="text-xs text-[color:var(--color-text-muted)]">Payment ref: {order.payment_reference}</p>
             ) : null}
-            <p className="mt-2 text-xs font-semibold text-[#0077aa]">Payment</p>
-            <p className="text-xs text-[#234467]">
+            <p className="mt-2 text-xs font-semibold text-novecy-blue">Payment</p>
+            <p className="text-xs text-novecy-navy">
               {formatPaymentMethod(order.payment_method)} — {formatPaymentStatus(order.payment_status)}
             </p>
-            <p className="mt-2 text-xs text-[#6d6e71]">Subtotal: {formatZar(order.subtotal_cents ?? 0)}</p>
+            <p className="mt-2 text-xs text-[color:var(--color-text-muted)]">Subtotal: {formatZar(order.subtotal_cents ?? 0)}</p>
           </div>
         </div>
       </div>
 
-      <form action={markOrderPacked} className="mt-5 rounded-xl border border-[#e0dedf] bg-[#f9fbfc] p-4">
+      <form action={markOrderPacked} className="mt-5 rounded-xl border border-[color:var(--color-border)] bg-novecy-white p-4">
         <input type="hidden" name="orderId" value={orderId} />
-        <h3 className="text-sm font-semibold uppercase tracking-wide text-[#0077aa]">
+        <h3 className="text-sm font-semibold uppercase tracking-wide text-novecy-blue">
           Packing and tracking
         </h3>
         <div className="mt-3 grid gap-3 md:grid-cols-3">
-          <label className="text-xs font-medium text-[#6d6e71]">
+          <label className="text-xs font-medium text-[color:var(--color-text-muted)]">
             Tracking number
             <input
               name="trackingNumber"
               required
               defaultValue={order.tracking_number ?? ""}
-              className="mt-1 w-full rounded-xl border border-[#d8d8d8] px-3 py-2 text-sm outline-none transition focus:border-[#00a4e4] focus:ring-2 focus:ring-[#bfe8f8]"
+              className="mt-1 w-full rounded-xl border border-[color:var(--color-border)] px-3 py-2 text-sm outline-none transition focus:border-novecy-navy focus:ring-2 focus:ring-[color-mix(in_srgb,var(--novecy-blue)_20%,transparent)]"
             />
           </label>
-          <label className="text-xs font-medium text-[#6d6e71]">
+          <label className="text-xs font-medium text-[color:var(--color-text-muted)]">
             Courier
             <input
               name="courier"
               defaultValue={order.tracking_courier ?? ""}
               placeholder="e.g. The Courier Guy"
-              className="mt-1 w-full rounded-xl border border-[#d8d8d8] px-3 py-2 text-sm outline-none transition focus:border-[#00a4e4] focus:ring-2 focus:ring-[#bfe8f8]"
+              className="mt-1 w-full rounded-xl border border-[color:var(--color-border)] px-3 py-2 text-sm outline-none transition focus:border-novecy-navy focus:ring-2 focus:ring-[color-mix(in_srgb,var(--novecy-blue)_20%,transparent)]"
             />
           </label>
-          <label className="text-xs font-medium text-[#6d6e71]">
+          <label className="text-xs font-medium text-[color:var(--color-text-muted)]">
             Tracking URL
             <input
               name="trackingUrl"
               defaultValue={order.tracking_url ?? ""}
               placeholder="https://..."
-              className="mt-1 w-full rounded-xl border border-[#d8d8d8] px-3 py-2 text-sm outline-none transition focus:border-[#00a4e4] focus:ring-2 focus:ring-[#bfe8f8]"
+              className="mt-1 w-full rounded-xl border border-[color:var(--color-border)] px-3 py-2 text-sm outline-none transition focus:border-novecy-navy focus:ring-2 focus:ring-[color-mix(in_srgb,var(--novecy-blue)_20%,transparent)]"
             />
           </label>
         </div>
         <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-          <p className="text-xs text-[#6d6e71]">
+          <p className="text-xs text-[color:var(--color-text-muted)]">
             {order.packed_at
               ? `Packed on ${new Date(order.packed_at).toLocaleString()}`
               : "Not marked as packed yet."}
           </p>
           <button
             type="submit"
-            className="w-full rounded-full bg-[#00a4e4] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0090c8] sm:w-auto"
+            className="w-full app-btn transition-colors hover:bg-novecy-blue sm:w-auto"
           >
             Save tracking and email professional
           </button>

@@ -29,9 +29,9 @@ export function CartCheckout({
     <form action={submitCheckout} className="mt-6 w-full max-w-2xl">
       <input type="hidden" name="orderId" value={orderId} />
       <fieldset>
-        <legend className="text-sm font-semibold text-[#234467]">Payment method</legend>
+        <legend className="text-sm font-semibold text-novecy-navy">Payment method</legend>
         <div className="mt-3 space-y-3">
-          <label className="flex cursor-pointer gap-3 rounded-xl border border-[#e0dedf] bg-white p-4 has-[:checked]:border-[#00a4e4] has-[:checked]:ring-2 has-[:checked]:ring-[#bfe8f8]">
+          <label className="flex cursor-pointer gap-3 rounded-xl border border-[color:var(--color-border)] bg-white p-4 has-[:checked]:border-novecy-navy has-[:checked]:ring-2 has-[:checked]:ring-[color-mix(in_srgb,var(--novecy-blue)_20%,transparent)]">
             <input
               type="radio"
               name="paymentMethod"
@@ -41,15 +41,15 @@ export function CartCheckout({
               className="mt-1"
             />
             <span>
-              <span className="block text-sm font-semibold text-[#234467]">Online payment</span>
-              <span className="mt-0.5 block text-xs text-[#6d6e71]">
+              <span className="block text-sm font-semibold text-novecy-navy">Online payment</span>
+              <span className="mt-0.5 block text-xs text-[color:var(--color-text-muted)]">
                 Card payment via secure gateway — confirmation when the gateway notifies us.
               </span>
             </span>
           </label>
 
           <div className="space-y-3">
-            <label className="flex cursor-pointer gap-3 rounded-xl border border-[#e0dedf] bg-white p-4 has-[:checked]:border-[#00a4e4] has-[:checked]:ring-2 has-[:checked]:ring-[#bfe8f8]">
+            <label className="flex cursor-pointer gap-3 rounded-xl border border-[color:var(--color-border)] bg-white p-4 has-[:checked]:border-novecy-navy has-[:checked]:ring-2 has-[:checked]:ring-[color-mix(in_srgb,var(--novecy-blue)_20%,transparent)]">
               <input
                 type="radio"
                 name="paymentMethod"
@@ -59,8 +59,8 @@ export function CartCheckout({
                 className="mt-1"
               />
               <span>
-                <span className="block text-sm font-semibold text-[#234467]">EFT / bank transfer</span>
-                <span className="mt-0.5 block text-xs text-[#6d6e71]">
+                <span className="block text-sm font-semibold text-novecy-navy">EFT / bank transfer</span>
+                <span className="mt-0.5 block text-xs text-[color:var(--color-text-muted)]">
                   Pay by EFT, email POP with subject &quot;Order {orderReference}&quot;, then we
                   pack your order.
                 </span>
@@ -81,7 +81,7 @@ export function CartCheckout({
           </div>
 
           {onAccountAvailable ? (
-            <label className="flex cursor-pointer gap-3 rounded-xl border border-[#dce9c9] bg-[#fbfdf6] p-4 has-[:checked]:border-[#5f8f37] has-[:checked]:ring-2 has-[:checked]:ring-[#dce9c9]">
+            <label className="flex cursor-pointer gap-3 rounded-xl border border-[color:var(--color-border)] bg-novecy-white p-4 has-[:checked]:border-novecy-navy has-[:checked]:ring-2 has-[:checked]:ring-[color-mix(in_srgb,var(--novecy-blue)_20%,transparent)]">
               <input
                 type="radio"
                 name="paymentMethod"
@@ -91,16 +91,16 @@ export function CartCheckout({
                 className="mt-1"
               />
               <span>
-                <span className="block text-sm font-semibold text-[#335d1f]">On account</span>
-                <span className="mt-0.5 block text-xs text-[#6d6e71]">
+                <span className="block text-sm font-semibold text-[color:var(--color-text-muted)]">On account</span>
+                <span className="mt-0.5 block text-xs text-[color:var(--color-text-muted)]">
                   For approved professionals only. Your order will be submitted to our team for
                   fulfilment on account.
                 </span>
               </span>
             </label>
           ) : (
-            <p className="rounded-xl border border-dashed border-[#d8d8d8] bg-[#f9fafb] px-4 py-3 text-xs text-[#6d6e71]">
-              <strong className="text-[#234467]">On account</strong> is not enabled for your
+            <p className="rounded-xl border border-dashed border-[color:var(--color-border)] bg-novecy-white px-4 py-3 text-xs text-[color:var(--color-text-muted)]">
+              <strong className="text-novecy-navy">On account</strong> is not enabled for your
               practice. Contact Novecy CP KZN if you need account terms.
             </p>
           )}
@@ -109,7 +109,7 @@ export function CartCheckout({
 
       <button
         type="submit"
-        className="mt-6 w-full rounded-full bg-[#00a4e4] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0090c8] sm:w-auto"
+        className="mt-6 w-full app-btn sm:w-auto"
       >
         {method === "online"
           ? "Continue to online payment"

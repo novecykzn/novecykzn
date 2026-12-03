@@ -76,21 +76,21 @@ export function CartScriptPanel({
   }
 
   return (
-    <section className="mt-6 rounded-2xl border border-[#c5e3f5] bg-[#f0f9fd] p-4 shadow-sm sm:mt-8 sm:p-6">
-      <h2 className="text-base font-semibold text-[#234467] sm:text-lg">Signed order script (required)</h2>
-      <p className="mt-2 text-sm leading-relaxed text-[#6d6e71]">
+    <section className="mt-6 rounded-2xl border border-[color:var(--color-border)] bg-novecy-white p-4 shadow-sm sm:mt-8 sm:p-6">
+      <h2 className="text-base font-semibold text-novecy-navy sm:text-lg">Signed order script (required)</h2>
+      <p className="mt-2 text-sm leading-relaxed text-[color:var(--color-text-muted)]">
         Novecy can only process orders with an official signed script. Download your order PDF
         (including your practice details from your application), sign it, then upload the signed
         PDF here before checkout.
       </p>
 
-      <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-[#234467]">
+      <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-novecy-navy">
         <li>
           <button
             type="button"
             onClick={downloadPdf}
             disabled={downloading}
-            className="font-semibold text-[#00a4e4] hover:underline disabled:opacity-60"
+            className="font-semibold text-novecy-blue hover:underline disabled:opacity-60"
           >
             {downloading ? "Preparing PDF…" : "Download order PDF"}
           </button>{" "}
@@ -101,7 +101,7 @@ export function CartScriptPanel({
       </ol>
 
       <form onSubmit={onUpload} className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end">
-        <label className="flex-1 text-xs font-medium text-[#6d6e71]">
+        <label className="flex-1 text-xs font-medium text-[color:var(--color-text-muted)]">
           Signed script (PDF only)
           <input
             ref={inputRef}
@@ -109,23 +109,23 @@ export function CartScriptPanel({
             name="file"
             accept="application/pdf,.pdf"
             required={!hasSigned}
-            className="mt-1 w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-[#00a4e4] file:px-4 file:py-2 file:text-sm file:font-medium file:text-white"
+            className="mt-1 w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-novecy-navy file:px-4 file:py-2 file:text-sm file:font-medium file:text-white file:cursor-pointer"
           />
         </label>
         <button
           type="submit"
           disabled={uploading}
-          className="w-full rounded-full border border-[#00a4e4] bg-white px-5 py-2.5 text-sm font-semibold text-[#00a4e4] hover:bg-[#e6f7fd] disabled:opacity-60 sm:w-auto"
+          className="app-btn app-btn--ghost w-full disabled:opacity-60 sm:w-auto"
         >
           {uploading ? "Uploading…" : hasSigned ? "Replace signed PDF" : "Upload signed PDF"}
         </button>
       </form>
 
       {hasSigned ? (
-        <p className="mt-3 text-sm text-[#166534]">
+        <p className="mt-3 text-sm text-novecy-blue">
           ✓ Signed script on file: <span className="font-medium">{uploadedName}</span>
           {uploadedAt ? (
-            <span className="text-[#6d6e71]">
+            <span className="text-[color:var(--color-text-muted)]">
               {" "}
               ({new Date(uploadedAt).toLocaleString("en-ZA")})
             </span>
@@ -139,7 +139,7 @@ export function CartScriptPanel({
 
       {message ? (
         <p
-          className={`mt-3 text-sm ${message.startsWith("Signed") ? "text-[#166534]" : "text-red-700"}`}
+          className={`mt-3 text-sm ${message.startsWith("Signed") ? "text-novecy-blue" : "text-red-700"}`}
         >
           {message}
         </p>

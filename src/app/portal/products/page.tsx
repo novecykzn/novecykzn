@@ -135,29 +135,29 @@ export default async function ProductsPage({
 
   return (
     <div>
-      <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#5f8f37]">Novecy CP KZN</p>
-      <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#234467] sm:text-3xl">Product catalogue</h1>
-      <p className="mt-2 text-sm text-[#6d6e71]">
+      <p className="app-eyebrow">Novecy CP KZN</p>
+      <h1 className="app-title">Product catalogue</h1>
+      <p className="app-lede">
         Professional order list — availability and pricing for registered accounts only.
       </p>
 
-      <form className="mt-6 grid gap-3 rounded-2xl border border-[#e0dedf] bg-white p-4 shadow-sm sm:grid-cols-[1fr_240px_220px_auto] sm:items-end">
-        <label className="text-xs font-medium text-[#6d6e71]">
+      <form className="mt-6 grid gap-3 rounded-2xl border border-[color:var(--color-border)] bg-white p-4 shadow-sm sm:grid-cols-[1fr_240px_220px_auto] sm:items-end">
+        <label className="text-xs font-medium text-[color:var(--color-text-muted)]">
           Search products
           <input
             type="search"
             name="q"
             defaultValue={sp.q ?? ""}
             placeholder="Name, category, strength, size..."
-            className="mt-1 w-full rounded-xl border border-[#d8d8d8] px-3 py-2 text-sm"
+            className="mt-1 w-full rounded-xl border border-[color:var(--color-border)] px-3 py-2 text-sm"
           />
         </label>
-        <label className="text-xs font-medium text-[#6d6e71]">
+        <label className="text-xs font-medium text-[color:var(--color-text-muted)]">
           Category
           <select
             name="category"
             defaultValue={selectedCategory}
-            className="mt-1 w-full rounded-xl border border-[#d8d8d8] px-3 py-2 text-sm"
+            className="mt-1 w-full rounded-xl border border-[color:var(--color-border)] px-3 py-2 text-sm"
           >
             <option value="">All categories</option>
             {categories.map((c) => (
@@ -167,12 +167,12 @@ export default async function ProductsPage({
             ))}
           </select>
         </label>
-        <label className="text-xs font-medium text-[#6d6e71]">
+        <label className="text-xs font-medium text-[color:var(--color-text-muted)]">
           Sort by
           <select
             name="sort"
             defaultValue={sort}
-            className="mt-1 w-full rounded-xl border border-[#d8d8d8] px-3 py-2 text-sm"
+            className="mt-1 w-full rounded-xl border border-[color:var(--color-border)] px-3 py-2 text-sm"
           >
             <option value="name_asc">Name (A-Z)</option>
             <option value="name_desc">Name (Z-A)</option>
@@ -184,7 +184,7 @@ export default async function ProductsPage({
         </label>
         <button
           type="submit"
-          className="w-full rounded-full bg-[#00a4e4] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0090c8] sm:w-auto"
+          className="w-full app-btn sm:w-auto"
         >
           Apply
         </button>
@@ -193,23 +193,23 @@ export default async function ProductsPage({
         {list.map((p) => (
           <div
             key={`${p.category}-${p.name}`}
-            className="flex flex-col gap-4 rounded-2xl border border-[#e0dedf] bg-white p-4 shadow-sm sm:flex-row sm:justify-between sm:p-6"
+            className="flex flex-col gap-4 rounded-2xl border border-[color:var(--color-border)] bg-white p-4 shadow-sm sm:flex-row sm:justify-between sm:p-6"
           >
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-[#8c8d91]">
+              <p className="text-xs font-semibold uppercase tracking-wide text-novecy-grey">
                 {p.category}
               </p>
-              <h2 className="text-lg font-semibold text-[#234467]">{p.name}</h2>
+              <h2 className="text-lg font-semibold text-novecy-navy">{p.name}</h2>
               {p.description ? (
-                <p className="mt-1 text-sm text-[#6d6e71]">{p.description}</p>
+                <p className="mt-1 text-sm text-[color:var(--color-text-muted)]">{p.description}</p>
               ) : null}
-              <dl className="mt-3 flex flex-wrap gap-4 text-sm text-[#6d6e71]">
+              <dl className="mt-3 flex flex-wrap gap-4 text-sm text-[color:var(--color-text-muted)]">
                 <div>
-                  <dt className="inline text-[#8c8d91]">Variants: </dt>
+                  <dt className="inline text-novecy-grey">Variants: </dt>
                   <dd className="inline">{p.variants.length}</dd>
                 </div>
                 <div>
-                  <dt className="inline text-[#8c8d91]">Status: </dt>
+                  <dt className="inline text-novecy-grey">Status: </dt>
                   <dd className="inline capitalize">
                     {p.variants.some((v) => v.available) ? "available" : "unavailable"}
                   </dd>
@@ -221,7 +221,7 @@ export default async function ProductsPage({
                 ) : null}
               </dl>
             </div>
-            <div className="flex w-full flex-col items-stretch gap-3 border-t border-[#eef0f1] pt-4 sm:w-auto sm:items-start sm:border-0 sm:pt-0 sm:pl-6">
+            <div className="flex w-full flex-col items-stretch gap-3 border-t border-[color:var(--color-border)] pt-4 sm:w-auto sm:items-start sm:border-0 sm:pt-0 sm:pl-6">
               <AddLineForm
                 variants={p.variants}
                 disabled={!p.variants.some((v) => v.available)}
@@ -231,7 +231,7 @@ export default async function ProductsPage({
         ))}
       </div>
       {(list.length === 0) && (
-        <p className="mt-8 text-sm text-[#8c8d91]">No active products yet.</p>
+        <p className="mt-8 text-sm text-novecy-grey">No active products yet.</p>
       )}
     </div>
   );

@@ -54,9 +54,9 @@ export default async function CartPage({
 
   return (
     <div>
-      <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#5f8f37]">Novecy CP KZN</p>
-      <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#234467] sm:text-3xl">Cart</h1>
-      <p className="mt-2 text-sm text-[#6d6e71]">
+      <p className="app-eyebrow">Novecy CP KZN</p>
+      <h1 className="app-title">Cart</h1>
+      <p className="app-lede">
         Review your order, upload a signed script, then choose how you would like to pay.
       </p>
 
@@ -67,9 +67,9 @@ export default async function CartPage({
       ) : null}
 
       {!hasItems ? (
-        <p className="mt-8 text-sm text-[#8c8d91]">
+        <p className="mt-8 text-sm text-novecy-grey">
           No lines yet.{" "}
-          <Link href="/portal/products" className="text-[#00a4e4] underline">
+          <Link href="/portal/products" className="app-link">
             Browse catalogue
           </Link>
         </p>
@@ -89,13 +89,13 @@ export default async function CartPage({
             signedFileName={(order?.signed_script_file_name as string) ?? null}
             signedUploadedAt={(order?.signed_script_uploaded_at as string) ?? null}
           />
-          <div className="mt-6 rounded-xl border border-[#e0dedf] bg-[#f9fbfc] px-4 py-4">
+          <div className="mt-6 rounded-xl border border-[color:var(--color-border)] bg-novecy-white px-4 py-4">
             <ShippingAddressNotice contactEmail={contactEmail} addressLine={addressLine} />
           </div>
-          <div className="mt-8 border-t border-[#e0dedf] pt-6">
-            <p className="text-base font-semibold text-[#234467] sm:text-lg">
+          <div className="mt-8 border-t border-[color:var(--color-border)] pt-6">
+            <p className="text-base font-semibold text-novecy-navy sm:text-lg">
               Estimated total {formatZar(order?.total_cents ?? 0)}{" "}
-              <span className="text-sm font-normal text-[#6d6e71]">
+              <span className="text-sm font-normal text-[color:var(--color-text-muted)]">
                 incl. ex VAT per your contract
               </span>
             </p>

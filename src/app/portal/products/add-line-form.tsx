@@ -41,13 +41,13 @@ export function AddLineForm({
 
   return (
     <div className="w-full sm:max-w-xs">
-      <p className="text-lg font-semibold text-[#234467]">{priceText}</p>
+      <p className="text-lg font-semibold text-novecy-navy">{priceText}</p>
       <div className="space-y-2">
-        <label className="text-xs text-[#6d6e71]">Select strength / size</label>
+        <label className="text-xs text-[color:var(--color-text-muted)]">Select strength / size</label>
         <select
           value={variantId}
           onChange={(e) => setVariantId(e.target.value)}
-          className="w-full rounded-xl border border-[#d8d8d8] px-2 py-1.5 text-sm"
+          className="w-full rounded-xl border border-[color:var(--color-border)] px-2 py-1.5 text-sm"
         >
           {variants.map((v) => (
             <option key={v.id} value={v.id} disabled={!v.available}>
@@ -58,13 +58,13 @@ export function AddLineForm({
         </select>
       </div>
       <div className="mt-2 flex items-center gap-2">
-        <label className="text-xs text-[#6d6e71]">Qty</label>
+        <label className="text-xs text-[color:var(--color-text-muted)]">Qty</label>
         <input
           type="number"
           min={1}
           value={qty}
           onChange={(e) => setQty(Number(e.target.value))}
-          className="w-20 rounded-full border border-[#d8d8d8] px-2 py-1 text-sm"
+          className="w-20 rounded-full border border-[color:var(--color-border)] px-2 py-1 text-sm"
         />
       </div>
       <div className="mt-3">
@@ -72,7 +72,7 @@ export function AddLineForm({
           type="button"
           disabled={isUnavailable || loading}
           onClick={submit}
-          className="w-full rounded-full bg-[#00a4e4] px-3 py-2 text-sm font-semibold text-white hover:bg-[#0090c8] disabled:opacity-50"
+          className="w-full app-btn disabled:opacity-50"
         >
           {loading ? "…" : "Add to cart"}
         </button>
@@ -82,7 +82,7 @@ export function AddLineForm({
           This option has no published price yet. Please contact Novecy CP KZN.
         </p>
       ) : null}
-      {msg ? <p className="mt-2 text-xs text-[#166534]">{msg}</p> : null}
+      {msg ? <p className="mt-2 text-xs text-novecy-blue">{msg}</p> : null}
     </div>
   );
 }

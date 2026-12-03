@@ -61,13 +61,13 @@ export default async function AdminOrderDetailPage({
 
   return (
     <div>
-      <Link href="/admin/orders" className="text-sm font-medium text-[#00a4e4] hover:underline">
+      <Link href="/admin/orders" className="app-link text-sm">
         ← Back to orders
       </Link>
-      <h1 className="mt-4 text-2xl font-semibold tracking-tight text-[#234467] sm:mt-6 sm:text-3xl">
+      <h1 className="app-title mt-4 sm:mt-6">
         Order details
       </h1>
-      <p className="mt-2 text-sm text-[#6d6e71]">
+      <p className="app-lede">
         Review the signed script, update EFT payment status, then pack and send tracking.
       </p>
       <div className="mt-6">

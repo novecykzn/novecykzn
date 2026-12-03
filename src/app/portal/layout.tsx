@@ -8,9 +8,9 @@ export default async function PortalLayout({ children }: { children: React.React
   const profileLabel = profile.company_name ?? profile.full_name ?? "Professional account";
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#f7fbff] via-white to-[#f6fbe9]">
+    <div className="app-shell">
       <PortalNav profileLabel={profileLabel} />
-      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">{children}</div>
+      <div className="app-shell__main">{children}</div>
     </div>
   );
 }

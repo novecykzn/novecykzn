@@ -42,20 +42,20 @@ export default async function CheckoutEftPage({
 
   return (
     <div className="mx-auto max-w-xl">
-      <div className="rounded-2xl border border-[#bbf7d0] bg-[#f0fdf4] p-5 shadow-sm sm:p-8">
-        <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#166534]">Order received</p>
-        <h1 className="mt-2 text-2xl font-semibold text-[#234467]">Thank you for your order</h1>
-        <p className="mt-4 text-sm leading-relaxed text-[#335d1f]">
+      <div className="rounded-2xl border border-[color:var(--color-border)] bg-novecy-white p-5 shadow-sm sm:p-8">
+        <p className="app-eyebrow">Order received</p>
+        <h1 className="app-title">Thank you for your order</h1>
+        <p className="mt-4 text-sm leading-relaxed text-[color:var(--color-text-muted)]">
           Your order has been submitted and is now visible on our order tracker.{" "}
           <strong>Our team will await your proof of payment (POP) before starting your order.</strong>{" "}
           Once we receive and verify your POP, we will update payment status and begin packing.
         </p>
-        <p className="mt-3 font-mono text-sm text-[#0077aa]">
+        <p className="mt-3 font-mono text-sm text-novecy-blue">
           Order reference: <strong>{reference}</strong>
         </p>
       </div>
 
-      <p className="mt-6 text-sm text-[#6d6e71]">
+      <p className="mt-6 text-sm text-[color:var(--color-text-muted)]">
         Please complete your EFT and email your POP using the details below.
       </p>
 
@@ -79,11 +79,11 @@ export default async function CheckoutEftPage({
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
         <Link
           href="/portal/orders"
-          className="inline-flex w-full items-center justify-center rounded-full bg-[#00a4e4] px-4 py-2.5 text-sm font-semibold text-white sm:w-auto"
+          className="inline-flex w-full items-center justify-center app-btn sm:w-auto"
         >
           View order history
         </Link>
-        <Link href="/portal/products" className="text-sm font-medium text-[#00a4e4] underline">
+        <Link href="/portal/products" className="app-link text-sm">
           Place another order
         </Link>
       </div>

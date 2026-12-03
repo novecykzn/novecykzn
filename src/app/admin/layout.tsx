@@ -7,9 +7,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   await requireAdmin();
 
   return (
-    <div className="min-h-screen bg-[#f7f9fb]">
+    <div className="app-shell">
       <AdminNav />
-      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">{children}</div>
+      <div className="app-shell__main">{children}</div>
     </div>
   );
 }

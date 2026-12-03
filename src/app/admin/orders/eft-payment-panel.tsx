@@ -45,23 +45,23 @@ export function EftPaymentPanel({
       <h3 className="text-sm font-semibold uppercase tracking-wide text-[#92400e]">
         EFT payment tracker
       </h3>
-      <p className="mt-1 text-xs text-[#6d6e71]">
+      <p className="mt-1 text-xs text-[color:var(--color-text-muted)]">
         POP (proof of payment) is emailed to you. Update status when you receive and verify it.
         Set to <strong>Paid</strong> when ready for packing.
       </p>
-      <p className="mt-2 font-mono text-xs text-[#234467]">
+      <p className="mt-2 font-mono text-xs text-novecy-navy">
         EFT reference: <strong>{eftReference}</strong>
       </p>
-      <p className="mt-1 text-xs text-[#6d6e71]">
+      <p className="mt-1 text-xs text-[color:var(--color-text-muted)]">
         Current: <strong>{formatPaymentStatus(currentStatus)}</strong>
       </p>
       <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
-        <label className="w-full text-xs font-medium text-[#6d6e71] sm:w-auto">
+        <label className="w-full text-xs font-medium text-[color:var(--color-text-muted)] sm:w-auto">
           Payment status
           <select
             value={status}
             onChange={(e) => setStatus(e.target.value as EftPaymentStatus)}
-            className="mt-1 block w-full rounded-xl border border-[#d8d8d8] bg-white px-3 py-2 text-sm sm:min-w-[220px]"
+            className="mt-1 block w-full rounded-xl border border-[color:var(--color-border)] bg-white px-3 py-2 text-sm sm:min-w-[220px]"
           >
             {EFT_PAYMENT_STATUS_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>
@@ -79,7 +79,7 @@ export function EftPaymentPanel({
           {busy ? "Saving…" : "Update payment status"}
         </button>
       </div>
-      {msg ? <p className="mt-2 text-xs text-[#166534]">{msg}</p> : null}
+      {msg ? <p className="mt-2 text-xs text-novecy-blue">{msg}</p> : null}
     </div>
   );
 }

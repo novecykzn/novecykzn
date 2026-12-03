@@ -5,13 +5,7 @@ export function Card({
   children: React.ReactNode;
   className?: string;
 }) {
-  return (
-    <div
-      className={`rounded-xl border border-[#e0dedf] bg-white shadow-sm ${className}`}
-    >
-      {children}
-    </div>
-  );
+  return <div className={`app-panel ${className}`}>{children}</div>;
 }
 
 export function CardHeader({
@@ -22,11 +16,9 @@ export function CardHeader({
   description?: string;
 }) {
   return (
-    <div className="border-b border-[#e0dedf] px-6 py-4">
-      <h2 className="font-nunito text-lg font-semibold text-[#234467]">{title}</h2>
-      {description ? (
-        <p className="font-jakarta mt-1 text-sm text-[#6d6e71]">{description}</p>
-      ) : null}
+    <div className="border-b border-[color:var(--color-border)] px-6 py-4">
+      <h2 className="font-serif text-lg text-novecy-navy">{title}</h2>
+      {description ? <p className="mt-1 text-sm text-[color:var(--color-text-muted)]">{description}</p> : null}
     </div>
   );
 }

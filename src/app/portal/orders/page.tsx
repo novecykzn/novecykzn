@@ -22,51 +22,51 @@ export default async function OrdersHistoryPage() {
 
   return (
     <div>
-      <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#5f8f37]">Novecy CP KZN</p>
-      <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#234467] sm:text-3xl">Order history</h1>
-      <p className="mt-2 text-sm text-[#6d6e71]">Statuses update when payment and fulfilment events occur.</p>
+      <p className="app-eyebrow">Novecy CP KZN</p>
+      <h1 className="app-title">Order history</h1>
+      <p className="app-lede">Statuses update when payment and fulfilment events occur.</p>
 
       <div className="mt-6 space-y-3 md:hidden">
         {(orders ?? []).map((o) => (
           <article
             key={o.id}
-            className="rounded-2xl border border-[#e0dedf] bg-white p-4 shadow-sm"
+            className="rounded-2xl border border-[color:var(--color-border)] bg-white p-4 shadow-sm"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="font-mono text-xs text-[#8c8d91]">{String(o.id).slice(0, 8)}…</p>
-                <p className="mt-1 text-lg font-semibold text-[#234467]">{formatZar(o.total_cents ?? 0)}</p>
+                <p className="font-mono text-xs text-novecy-grey">{String(o.id).slice(0, 8)}…</p>
+                <p className="mt-1 text-lg font-semibold text-novecy-navy">{formatZar(o.total_cents ?? 0)}</p>
               </div>
-              <span className="shrink-0 rounded-full bg-[#e6f7fd] px-2.5 py-1 text-xs font-medium capitalize text-[#0077aa]">
+              <span className="shrink-0 app-chip capitalize">
                 {o.status}
               </span>
             </div>
             <div className="mt-3 flex flex-wrap gap-2">
-              <span className="rounded-full bg-[#f2f4f5] px-2.5 py-1 text-xs font-medium text-[#5c6b7a]">
+              <span className="rounded-full bg-[color-mix(in_srgb,var(--novecy-grey)_16%,white)] px-2.5 py-1 text-xs font-medium text-[color:var(--color-text-muted)]">
                 {formatPaymentStatus(o.payment_status as string)}
               </span>
-              <span className="rounded-full bg-[#f0fdf4] px-2.5 py-1 text-xs font-medium text-[#166534]">
+              <span className="app-chip">
                 {formatPaymentMethod(o.payment_method as string)}
               </span>
             </div>
-            <p className="mt-3 text-xs text-[#8c8d91]">
+            <p className="mt-3 text-xs text-novecy-grey">
               {o.created_at ? new Date(o.created_at).toLocaleString() : "—"}
             </p>
           </article>
         ))}
         {(!orders || orders.length === 0) && (
-          <p className="rounded-2xl border border-[#e0dedf] bg-white px-4 py-8 text-center text-sm text-[#8c8d91]">
+          <p className="rounded-2xl border border-[color:var(--color-border)] bg-white px-4 py-8 text-center text-sm text-novecy-grey">
             No submitted orders.{" "}
-            <Link href="/portal/products" className="text-[#00a4e4] underline">
+            <Link href="/portal/products" className="app-link">
               Start an order
             </Link>
           </p>
         )}
       </div>
 
-      <div className="mt-6 hidden overflow-x-auto rounded-2xl border border-[#e0dedf] bg-white shadow-sm md:block md:mt-8">
+      <div className="mt-6 hidden overflow-x-auto rounded-2xl border border-[color:var(--color-border)] bg-white shadow-sm md:block md:mt-8">
         <table className="min-w-full text-left text-sm">
-          <thead className="border-b border-[#e0dedf] bg-[#f7f9fb] text-xs font-semibold uppercase tracking-wide text-[#6d6e71]">
+          <thead className="border-b border-[color:var(--color-border)] bg-novecy-white text-xs font-semibold uppercase tracking-wide text-[color:var(--color-text-muted)]">
             <tr>
               <th className="px-4 py-3">Reference</th>
               <th className="px-4 py-3">Order status</th>
@@ -78,23 +78,23 @@ export default async function OrdersHistoryPage() {
           </thead>
           <tbody>
             {(orders ?? []).map((o) => (
-              <tr key={o.id} className="border-b border-[#eef0f1] last:border-0">
-                <td className="px-4 py-3 font-mono text-xs text-[#234467]">{String(o.id).slice(0, 8)}…</td>
+              <tr key={o.id} className="border-b border-[color:var(--color-border)] last:border-0">
+                <td className="px-4 py-3 font-mono text-xs text-novecy-navy">{String(o.id).slice(0, 8)}…</td>
                 <td className="px-4 py-3 capitalize">
-                  <span className="rounded-full bg-[#e6f7fd] px-2.5 py-1 text-xs font-medium text-[#0077aa]">
+                  <span className="app-chip">
                     {o.status}
                   </span>
                 </td>
-                <td className="px-4 py-3 text-[#6d6e71]">
+                <td className="px-4 py-3 text-[color:var(--color-text-muted)]">
                   {formatPaymentMethod(o.payment_method as string)}
                 </td>
                 <td className="px-4 py-3">
-                  <span className="rounded-full bg-[#f2f4f5] px-2.5 py-1 text-xs font-medium text-[#5c6b7a]">
+                  <span className="rounded-full bg-[color-mix(in_srgb,var(--novecy-grey)_16%,white)] px-2.5 py-1 text-xs font-medium text-[color:var(--color-text-muted)]">
                     {formatPaymentStatus(o.payment_status as string)}
                   </span>
                 </td>
-                <td className="px-4 py-3 font-medium text-[#234467]">{formatZar(o.total_cents ?? 0)}</td>
-                <td className="px-4 py-3 text-[#8c8d91]">
+                <td className="px-4 py-3 font-medium text-novecy-navy">{formatZar(o.total_cents ?? 0)}</td>
+                <td className="px-4 py-3 text-novecy-grey">
                   {o.created_at ? new Date(o.created_at).toLocaleString() : "—"}
                 </td>
               </tr>
@@ -102,9 +102,9 @@ export default async function OrdersHistoryPage() {
           </tbody>
         </table>
         {(!orders || orders.length === 0) && (
-          <p className="px-4 py-8 text-center text-sm text-[#8c8d91]">
+          <p className="px-4 py-8 text-center text-sm text-novecy-grey">
             No submitted orders.{" "}
-            <Link href="/portal/products" className="text-[#00a4e4] underline">
+            <Link href="/portal/products" className="app-link">
               Start an order
             </Link>
           </p>
